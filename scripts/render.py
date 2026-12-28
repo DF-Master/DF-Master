@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "profile.yml"
@@ -29,7 +30,8 @@ FORBIDDEN_SNIPPETS = (
     "Published in CCS",
     "<svg",
     "<picture",
-    "<img",
+    "Every channel above",
+    "Facts live in",
 )
 
 
@@ -250,17 +252,32 @@ def talk_line(item: dict) -> str:
     return f"- {prefix}{label}{item['title']}. {item['event']}."
 
 
-def contact_bar(profile: dict) -> str:
-    contact = profile["contact"]
-    return (
-        f"**[Full Academic CV →](CV.md)** · "
-        f"**[Blog]({contact['blog']})** · "
-        f"**[ORCID]({contact['orcid_url']})** · "
-        f"**[Email](mailto:{contact['email']})** · "
-        f"**[X]({contact['x_url']})** · "
-        f"**WeChat:** [{contact['wechat']}]({contact['wechat_qr_url']}) · "
-        f"**QQ:** [{contact['qq']}]({contact['qq_qr_url']})"
+def shields_text(text: str) -> str:
+    return quote(text.replace("-", "--").replace("_", "__"), safe="")
+
+
+def badge(label: str, message: str, color: str, href: str, logo: str = "") -> str:
+    logo_query = f"&logo={quote(logo)}&logoColor=white" if logo else ""
+    src = (
+        "https://img.shields.io/badge/"
+        f"{shields_text(label)}-{shields_text(message)}-{color}"
+        f"?style=flat-square{logo_query}"
     )
+    return f'<a href="{href}"><img alt="{label}" src="{src}" /></a>'
+
+
+def contact_badges(profile: dict) -> str:
+    contact = profile["contact"]
+    badges = [
+        badge("Full CV", "CV.md", "9E2A2B", "CV.md"),
+        badge("Blog", "jiangyida.top", "2B2D42", contact["blog"], "googlechrome"),
+        badge("ORCID", contact["orcid"], "2B2D42", contact["orcid_url"], "orcid"),
+        badge("Email", "PKU", "2B2D42", f"mailto:{contact['email']}", "maildotru"),
+        badge("X", contact["x_handle"], "2B2D42", contact["x_url"], "x"),
+        badge("WeChat", contact["wechat"], "2B2D42", contact["wechat_qr_url"], "wechat"),
+        badge("QQ", contact["qq"], "2B2D42", contact["qq_qr_url"], "tencentqq"),
+    ]
+    return "\n".join(badges)
 
 
 def render_readme(profile: dict) -> str:
@@ -273,51 +290,63 @@ def render_readme(profile: dict) -> str:
     nc2024 = pubs["natcomm-2024"]
     utility = next(p for p in profile["patents"] if p["status"] == "granted")
     invention = next(p for p in profile["patents"] if p["status"] == "pending")
-    return f"""# {person['name']}
+    images = profile["images"]
+    return f"""<table border="0">
+  <tr>
+    <td width="180" valign="top">
+      <img src="{images['portrait']}" width="175" alt="{person['name']}" />
+    </td>
+    <td valign="top">
+      <h1>{person['name']}</h1>
+      <p><strong>{person['title']}</strong> · Peking University</p>
+      <p>{person['degree_short']} <em>({person['research_focus']})</em></p>
+      <p><em>Photo-cross-linking chemistry for biomolecular structure, dynamics &amp; phase behavior.</em></p>
+      <p>
+{contact_badges(profile)}
+      </p>
+    </td>
+  </tr>
+</table>
 
-**{person['title']}** · {person['affiliation']}
+## 🔬 Research
 
-{person['degree_short']} *({person['research_focus']})* · Beijing, China
+- **Photo-cross-linking MS** — inherent MS-cleavability & sFFP
+- **Alkyl Diazirine Probes** — photo-reaction mechanisms & dual-end BDG
+- **Phase Separation** — physical state, hydration & conformational dynamics
 
-*{person['tagline']}*
+PI, NSFC Grant {grant['number']} · Advisor: Prof. Chun Tang
 
-{contact_bar(profile)}
+## 📄 Selected Works
 
-Every channel above is a direct link, including the WeChat and QQ QR codes.
+| Year | Venue | Paper |
+|---|---|---|
+| 2026 | *CCS Chemistry* *(Submitted / Under Review)* | [Gas-Phase Cascade Rearrangement Enables Self-Reporting Photo-Cross-Linking]({ccs['preprint']['url']}) *(co-first & co-corr., preprint)* |
+| 2026 | *Nat. Commun.* 17, 6558 | [Inherent MS-cleavability of diazirine photo-cross-links]({nc2026['url']}) *(first author)* |
+| 2024 | *Nat. Commun.* 15, 6060 | [Dissecting diazirine photo-reaction mechanism]({nc2024['url']}) *(first author)* |
 
-## Research
+Patents: {utility['number']} (Granted) · {invention['number']} (Pending, Under Substantive Examination) · **[View Full Academic CV →](CV.md)**
 
-- Photo-cross-linking mass spectrometry (inherent MS-cleavability, sFFP)
-- Alkyl diazirine photo-reaction mechanisms & dual-end BDG probes
-- Physical state, hydration, and conformational dynamics of phase-separated biomacromolecules
+## ✨ Beyond the Lab
 
-Doctoral advisor: Prof. Chun Tang.  
-PI of NSFC Grant `{grant['number']}`.
+- 🛠️ Custom photoreaction hardware & lab automation
+- 🤖 AI agents & bots ([cosplay-agent]({profile['links']['cosplay_agent']}))
+- 🎲 Foundry VTT GM (since 2019) & Pathfinder 2e homebrew tooling
+- 🚴 Cycling, strategy games & visual design ([{person_blog_label(profile)}]({profile['contact']['blog']}))
 
-## Selected Works
+<table border="0" width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <img src="{images['talk']}" width="100%" alt="Yida Jiang presenting at the 8th National Conference on Biophysical Chemistry" />
+      <p><em>8th National Conference on Biophysical Chemistry (Best Presentation Award)</em></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="{images['cycling']}" width="100%" alt="Cycling and photography" />
+      <p><em>On the road — cycling &amp; photography</em></p>
+    </td>
+  </tr>
+</table>
 
-- **2026** · *CCS Chemistry* *(Submitted / Under Review)* — [{ccs['title']}]({ccs['preprint']['url']})  
-  *co-first & co-corresponding; openRxiv / bioRxiv preprint*
-- **2026** · *Nature Communications* 17, 6558 — [{nc2026['title']}]({nc2026['url']})  
-  *first author*
-- **2024** · *Nature Communications* 15, 6060 — [{nc2024['title']}]({nc2024['url']})  
-  *first author*
-- **Patents** — Granted Utility Model (`{utility['number']}`) · Invention Patent Pending (`{invention['number']}`, under substantive examination)
-
-See all publications, patents, education, talks, and honors in the **[Full Academic CV](CV.md)**.
-
-## Beyond the Lab
-
-- Automated photoreaction hardware, lab instrumentation & Tanglab infrastructure
-- AI agentic workflows & indie bots ([{person['github']}/cosplay-agent]({profile['links']['cosplay_agent']}))
-- Foundry VTT game master (since 2019), Pathfinder 2e worldbuilding & homebrew converters
-- Strategy games, cycling, photography, and visual design ([{person_blog_label(profile)}]({profile['contact']['blog']}))
-
-> *{motto['text']}* — after Yan Shu, *Huan Xi Sha*
-
----
-
-Last updated {profile['last_updated']}. Facts live in [`data/profile.yml`](data/profile.yml). See [`UPDATE.md`](UPDATE.md).
+> *{motto['text']}* — Yan Shu, *Huan Xi Sha*
 """
 
 
@@ -374,8 +403,6 @@ WeChat: [{contact['wechat']}]({contact['wechat_qr_url']})
 QQ: [{contact['qq']}]({contact['qq_qr_url']})  
 GitHub: [{person['github_url']}]({person['github_url']})
 
-Last updated: {profile['last_updated']}
-
 ## Appointments
 
 {appointments}
@@ -420,9 +447,7 @@ Last updated: {profile['last_updated']}
 - **Strategy games, cycling, and photography.** Enjoys strategy games, cycling, and photography outside the laboratory.
 - **Visual design and illustration.** Keeps a working interest in visual design, illustration, and personal-site craft.
 
-*{profile['motto']['text']}* — after Yan Shu, *Huan Xi Sha*
-
-[← Back to Overview](README.md)
+*{profile['motto']['text']}* — Yan Shu, *Huan Xi Sha*
 """
 
 
@@ -454,13 +479,16 @@ def main() -> int:
     assert_clean(readme, "README.md")
     assert_clean(cv, "CV.md")
 
-    line_count = len(readme.splitlines())
-    if not 45 <= line_count <= 65:
-        raise SystemExit(f"README.md must be 45-65 lines, got {line_count}")
+    if "Submitted / Under Review" not in readme or "Submitted / Under Review" not in cv:
+        raise SystemExit("CCS Chemistry must stay Submitted / Under Review")
+    if "Pending, Under Substantive Examination" not in readme:
+        raise SystemExit("README must mark patent 202510759188.6 as Pending, Under Substantive Examination")
+    if "Patent Pending (Under Substantive Examination)" not in cv:
+        raise SystemExit("CV must mark patent 202510759188.6 as Patent Pending (Under Substantive Examination)")
 
     write_if_changed(README_PATH, readme)
     write_if_changed(CV_PATH, cv)
-    print(f"Rendered README.md ({line_count} lines) and CV.md")
+    print("Rendered README.md and CV.md")
     return 0
 
 

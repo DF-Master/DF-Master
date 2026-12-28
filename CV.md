@@ -16,8 +16,6 @@ WeChat: [jiang_yida](https://img.imgdb.cn/item/602a8bea3ffa7d37b36ee8a8.png)
 QQ: [476540183](https://img.imgdb.cn/item/602a8cdc3ffa7d37b36f4256.png)  
 GitHub: [https://github.com/DF-Master](https://github.com/DF-Master)
 
-Last updated: 2026-12-28
-
 ## Appointments
 
 - **2026.07 – present.** Boya Postdoctoral Fellow, College of Chemistry and Molecular Engineering, Peking University. Collaborating advisor Prof. Chun Tang. Continues photo-cross-linking research and supports laboratory instrumentation and operations.
@@ -136,6 +134,4 @@ Last updated: 2026-12-28
 - **Strategy games, cycling, and photography.** Enjoys strategy games, cycling, and photography outside the laboratory.
 - **Visual design and illustration.** Keeps a working interest in visual design, illustration, and personal-site craft.
 
-*Cherish the one right before your eyes* — after Yan Shu, *Huan Xi Sha*
-
-[← Back to Overview](README.md)
+*Cherish the one right before your eyes* — Yan Shu, *Huan Xi Sha*

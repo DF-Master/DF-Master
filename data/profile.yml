@@ -360,6 +360,11 @@ motto:
   text: Cherish the one right before your eyes
   source: After Yan Shu, Huan Xi Sha
 
+images:
+  portrait: images/portrait.jpg
+  talk: images/talk.jpg
+  cycling: images/cycling.jpg
+
 links:
   cosplay_agent: https://github.com/DF-Master/cosplay-agent
   cv: CV.md
