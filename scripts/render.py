@@ -315,7 +315,7 @@ def render_readme(profile: dict) -> str:
     return f"""<img align="left" src="{images['portrait']}" width="150" alt="{person['name']}" />
 
 <h3>{person['name']} &nbsp;<sub>{person['title']} · Peking University · <a href="{links['tanglab']}">Tang Lab</a></sub></h3>
-<p><strong>Biophysical Chemistry</strong> — <strong>photo-cleavable cross-linkers</strong> for <em>in situ</em> protein conformational dynamics.</p>
+<p><strong>Biophysical Chemistry</strong> · <strong>Biomedical Engineering</strong></p>
 <p>
 {contact_badges(profile)}
 </p>
@@ -325,7 +325,7 @@ def render_readme(profile: dict) -> str:
 
 ## Research & Highlights
 
-Photo-cross-linking chemistry for biomolecular structure, dynamics, and phase behavior.
+**Photo-Cross-Linking Chemistry** for biomolecular *structure*, *dynamics*, and *phase behavior*.
 
 | Work | Detail |
 |---|---|
@@ -512,8 +512,10 @@ def validate(profile: dict, readme: str, cv: str) -> None:
         raise SystemExit("README must not repeat the Full CV link below the hero")
     if "Under Substantive Examination" not in cv:
         raise SystemExit("CV must keep patent 202510759188.6 Under Substantive Examination")
-    if "<strong>Biophysical Chemistry</strong>" not in readme or "<em>in situ</em>" not in readme:
-        raise SystemExit("README hero must bold the research line and italicize in situ")
+    if "<strong>Biophysical Chemistry</strong> · <strong>Biomedical Engineering</strong>" not in readme:
+        raise SystemExit("README hero must show the discipline keywords")
+    if "**Photo-Cross-Linking Chemistry** for biomolecular *structure*, *dynamics*, and *phase behavior*." not in readme:
+        raise SystemExit("README research lead-in must use the styled chemistry line")
     if "photocleavable" in readme or "photocleavable" in cv:
         raise SystemExit("Use photo-cleavable rather than photocleavable")
     if "*in situ*" not in cv:

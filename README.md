@@ -1,7 +1,7 @@
 <img align="left" src="images/portrait.jpg" width="150" alt="Yida Jiang" />
 
 <h3>Yida Jiang &nbsp;<sub>Boya Postdoctoral Fellow · Peking University · <a href="https://tanglab.cn">Tang Lab</a></sub></h3>
-<p><strong>Biophysical Chemistry</strong> — <strong>photo-cleavable cross-linkers</strong> for <em>in situ</em> protein conformational dynamics.</p>
+<p><strong>Biophysical Chemistry</strong> · <strong>Biomedical Engineering</strong></p>
 <p>
 <a href="CV.md"><img alt="Full CV" src="https://img.shields.io/badge/Full%20CV-e5554e?style=flat-square&logo=readthedocs&logoColor=white" /></a>
 <a href="https://jiangyida.top"><img alt="Blog" src="https://img.shields.io/badge/Blog-2B2D42?style=flat-square&logo=rss&logoColor=white" /></a>
@@ -17,7 +17,7 @@
 
 ## Research & Highlights
 
-Photo-cross-linking chemistry for biomolecular structure, dynamics, and phase behavior.
+**Photo-Cross-Linking Chemistry** for biomolecular *structure*, *dynamics*, and *phase behavior*.
 
 | Work | Detail |
 |---|---|
