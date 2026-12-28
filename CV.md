@@ -31,31 +31,31 @@ GitHub: [https://github.com/DF-Master](https://github.com/DF-Master)
 
 ## Publications & Preprints
 
-1. **Yida Jiang**‡\*, Xinyuan Lu‡, Haocheng Lu, Xiaohui Zhang, Runtao Zhao, and Chun Tang\*. [Gas-Phase Cascade Rearrangement Enables Self-Reporting Photo-Cross-Linking with Alkyl Diazirines](https://doi.org/10.64898/2026.12.11.773248). *CCS Chemistry, manuscript submitted*.
-   **Submitted / Under Review.** Co-first and co-corresponding author.
+1. **Yida Jiang**‡\*, Xinyuan Lu‡, Haocheng Lu, Xiaohui Zhang, Runtao Zhao, and Chun Tang\*. [Gas-Phase Cascade Rearrangement Enables Self-Reporting Photo-Cross-Linking with Alkyl Diazirines](https://doi.org/10.64898/2026.12.11.773248). *CCS Chemistry*, manuscript submitted.
+   **UNDER REVIEW.** Co-first and co-corresponding author.
    A gas-phase cascade rearrangement of BDG peptide adducts yields a background-free reporter ion for self-reporting alkyl diazirine photo-cross-linking.
    Preprint: openRxiv / bioRxiv, DOI [10.64898/2026.12.11.773248](https://doi.org/10.64898/2026.12.11.773248) (2026-12-18).
    ‡ Co-first author. \* Co-corresponding authors: Yida Jiang and Chun Tang.
 
-2. **Yida Jiang**, Runtao Zhao, Pengzhi Mao, Fuxiang Liang, Xinyuan Lu, Jianxiong Fan, Xinghe Zhang, and Chun Tang. [Inherent MS-cleavability of diazirine photo-cross-links enables residue-level structural analysis](https://doi.org/10.1038/s41467-026-73272-0). *Nature Communications 17, 6558 (2026)*.
+2. **Yida Jiang**, Runtao Zhao, Pengzhi Mao, Fuxiang Liang, Xinyuan Lu, Jianxiong Fan, Xinghe Zhang, and Chun Tang. [Inherent MS-cleavability of diazirine photo-cross-links enables residue-level structural analysis](https://doi.org/10.1038/s41467-026-73272-0). *Nature Communications*, 17, 6558 (2026).
    **Published.** First author.
    Published 2026-05-18.
    Side-chain fragmentation fingerprinting (sFFP) and the dual-end photocrosslinker BDG enable residue-level structural analysis from inherently cleavable diazirine photo-cross-links.
    DOI: [10.1038/s41467-026-73272-0](https://doi.org/10.1038/s41467-026-73272-0)
 
-3. **Yida Jiang**, Xinghe Zhang, Honggang Nie, Jianxiong Fan, Shuangshuang Di, Hui Fu, Xiu Zhang, Lijuan Wang, and Chun Tang. [Dissecting diazirine photo-reaction mechanism for protein residue-specific cross-linking and distance mapping](https://doi.org/10.1038/s41467-024-50315-y). *Nature Communications 15, 6060 (2024)*.
+3. **Yida Jiang**, Xinghe Zhang, Honggang Nie, Jianxiong Fan, Shuangshuang Di, Hui Fu, Xiu Zhang, Lijuan Wang, and Chun Tang. [Dissecting diazirine photo-reaction mechanism for protein residue-specific cross-linking and distance mapping](https://doi.org/10.1038/s41467-024-50315-y). *Nature Communications*, 15, 6060 (2024).
    **Published.** First author.
    Published 2024-07-18.
    Diazo intermediates dominate alkyl diazirine photolysis and show a preference for polar residues.
    DOI: [10.1038/s41467-024-50315-y](https://doi.org/10.1038/s41467-024-50315-y)
 
-4. Mateusz Leśniewski, Maciej Pyrka, Cezary Czaplewski, Nguyen Truong Co, **Yida Jiang**, Zhou Gong, Chun Tang, and Adam Liwo. [Assessment of Two Restraint Potentials for Coarse-Grained Chemical-Cross-Link-Assisted Modeling of Protein Structures](https://doi.org/10.1021/acs.jcim.3c01890). *Journal of Chemical Information and Modeling 64, 1377–1393 (2024)*.
+4. Mateusz Leśniewski, Maciej Pyrka, Cezary Czaplewski, Nguyen Truong Co, **Yida Jiang**, Zhou Gong, Chun Tang, and Adam Liwo. [Assessment of Two Restraint Potentials for Coarse-Grained Chemical-Cross-Link-Assisted Modeling of Protein Structures](https://doi.org/10.1021/acs.jcim.3c01890). *Journal of Chemical Information and Modeling*, 64, 1377–1393 (2024).
    **Published.** Co-author.
    Published 2024-02-26.
    Co-author contribution included cross-linker selection, original-draft writing, revision, and discussion of the modeling study.
    DOI: [10.1021/acs.jcim.3c01890](https://doi.org/10.1021/acs.jcim.3c01890)
 
-5. **Yida Jiang**, Zhiwei Jiang, Bowen Qi, Bingchen Zhong, and Jiang Bian. [Application of Arrow-Pushing Method in the Redox Mechanism of High-Valence Metallic (Cr, Mn, Fe) Oxysalts](https://doi.org/10.3866/PKU.DXHX201801029). *University Chemistry 33(9), 105–110 (2018)*.
+5. **Yida Jiang**, Zhiwei Jiang, Bowen Qi, Bingchen Zhong, and Jiang Bian. [Application of Arrow-Pushing Method in the Redox Mechanism of High-Valence Metallic (Cr, Mn, Fe) Oxysalts](https://doi.org/10.3866/PKU.DXHX201801029). *University Chemistry*, 33(9), 105–110 (2018).
    **Published.** First author.
    Undergraduate study applying the arrow-pushing method to redox mechanisms of high-valence chromium, manganese, and iron oxysalts.
    DOI: [10.3866/PKU.DXHX201801029](https://doi.org/10.3866/PKU.DXHX201801029)
@@ -64,7 +64,7 @@ GitHub: [https://github.com/DF-Master](https://github.com/DF-Master)
 
 1. Dual-end photoreactive cleavable cross-linker based on bis-diazirine and its application. Invention patent application, 202510759188.6.
    Inventors: Chun Tang, Xinyuan Lu, Yida Jiang, Runtao Zhao.
-   **Patent Pending (Under Substantive Examination).**
+   **PATENT PENDING (Under Substantive Examination).**
    Applicant: Peking University.
    Published and entered substantive examination on 2025-09-12. No grant certificate is on record.
 
@@ -121,7 +121,7 @@ GitHub: [https://github.com/DF-Master](https://github.com/DF-Master)
 ## Laboratory Instrumentation & Technical Skills
 
 - Developed a multi-dimensional photo-reaction monitoring system and custom apparatus for diazirine photochemistry.
-- Synthesized the in situ dual-diazirine BDG cross-linker associated with invention application 202510759188.6.
+- Synthesized the *in situ* dual-diazirine BDG cross-linker associated with invention application 202510759188.6.
 - Studied structural dynamics of HSP90-beta heat-induced aggregation and TDP-43 disease-related self-aggregation.
 - Improved photo-cross-link identification in pLink3 using inherent cleavability, and quantified protein surface features from reporter-ion intensity.
 - Built and operated laboratory instrumentation, automated photoreaction hardware, and Tanglab infrastructure, including a Synology NAS for the group.

@@ -40,7 +40,7 @@ research:
     - The current NSFC project studies the physical state and hydration of phase-separated biomacromolecules by photo-labeling.
   practice:
     - Developed a multi-dimensional photo-reaction monitoring system and custom apparatus for diazirine photochemistry.
-    - Synthesized the in situ dual-diazirine BDG cross-linker associated with invention application 202510759188.6.
+    - Synthesized the *in situ* dual-diazirine BDG cross-linker associated with invention application 202510759188.6.
     - Studied structural dynamics of HSP90-beta heat-induced aggregation and TDP-43 disease-related self-aggregation.
     - Improved photo-cross-link identification in pLink3 using inherent cleavability, and quantified protein surface features from reporter-ion intensity.
     - Built and operated laboratory instrumentation, automated photoreaction hardware, and Tanglab infrastructure, including a Synology NAS for the group.
@@ -74,7 +74,7 @@ grants:
 publications:
   - id: ccs-2026
     status: under_review
-    status_label: Submitted / Under Review
+    status_label: UNDER REVIEW
     year: 2026
     title: Gas-Phase Cascade Rearrangement Enables Self-Reporting Photo-Cross-Linking with Alkyl Diazirines
     authors:
@@ -215,7 +215,7 @@ publications:
 patents:
   - id: invention-202510759188.6
     status: pending
-    status_label: Patent Pending (Under Substantive Examination)
+    status_label: PATENT PENDING (Under Substantive Examination)
     kind: Invention patent application
     title: Dual-end photoreactive cleavable cross-linker based on bis-diazirine and its application
     number: 202510759188.6

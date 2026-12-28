@@ -10,9 +10,12 @@ Usage:
 
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 from urllib.parse import quote
+
+LATIN_PHRASES = ("in situ", "in vivo", "in vitro", "et al.", "E. coli")
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "profile.yml"
@@ -165,6 +168,21 @@ def load_profile() -> dict:
     return load_yaml(DATA_PATH)
 
 
+def italicize_latin(text: str) -> str:
+    for phrase in LATIN_PHRASES:
+        text = re.sub(rf"(?<!\*){re.escape(phrase)}(?!\*)", f"*{phrase}*", text)
+    return text
+
+
+def format_citation(pub: dict) -> str:
+    venue = pub["venue"]
+    citation = pub.get("citation") or venue
+    if citation.startswith(venue):
+        rest = citation[len(venue):].lstrip(" ,")
+        return f"*{venue}*" + (f", {rest}" if rest else "")
+    return italicize_latin(citation)
+
+
 def author_markdown(authors: list[dict]) -> str:
     parts = []
     for author in authors:
@@ -192,17 +210,16 @@ def publication_link(pub: dict) -> str:
 
 def publication_line(pub: dict, index: int) -> str:
     authors = author_markdown(pub["authors"])
-    citation = pub.get("citation") or f"{pub['venue']} ({pub['year']})"
     link = publication_link(pub)
     title = f"[{pub['title']}]({link})" if link else pub["title"]
     lines = [
-        f"{index}. {authors}. {title}. *{citation}*.",
+        f"{index}. {authors}. {title}. {format_citation(pub)}.",
         f"   **{pub['status_label']}.** {pub['role']}." if pub.get("role") else f"   **{pub['status_label']}.**",
     ]
     if pub.get("date") and pub.get("status") == "published":
         lines.append(f"   Published {pub['date']}.")
     if pub.get("highlight"):
-        lines.append(f"   {pub['highlight']}")
+        lines.append(f"   {italicize_latin(pub['highlight'])}")
     if pub.get("doi"):
         lines.append(f"   DOI: [{pub['doi']}]({pub['url']})")
     preprint = pub.get("preprint")
@@ -298,7 +315,7 @@ def render_readme(profile: dict) -> str:
     return f"""<img align="left" src="{images['portrait']}" width="150" alt="{person['name']}" />
 
 <h3>{person['name']} &nbsp;<sub>{person['title']} · Peking University · <a href="{links['tanglab']}">Tang Lab</a></sub></h3>
-<p>Biophysical chemistry — photocleavable cross-linkers &amp; in situ protein conformational dynamics.</p>
+<p><strong>Biophysical Chemistry</strong> — <strong>photo-cleavable cross-linkers</strong> for <em>in situ</em> protein conformational dynamics.</p>
 <p>
 {contact_badges(profile)}
 </p>
@@ -376,7 +393,7 @@ def render_cv(profile: dict) -> str:
         f"- **{item['period']}.** {item['course']}. {item['detail']}."
         for item in profile["teaching"]
     )
-    practice = "\n".join(f"- {item}" for item in profile["research"]["practice"])
+    practice = "\n".join(f"- {italicize_latin(item)}" for item in profile["research"]["practice"])
     return f"""[← Back to Overview](README.md)
 
 # {person['name']}
@@ -479,14 +496,22 @@ def validate(profile: dict, readme: str, cv: str) -> None:
         raise SystemExit("README email badge must not be wrapped in a mailto link")
     if f"`{profile['contact']['email']}`" not in cv:
         raise SystemExit("CV must show the email address in plain text")
-    if "UNDER REVIEW" not in readme or "Submitted / Under Review" not in cv:
-        raise SystemExit("CCS Chemistry must stay Under Review")
-    if "PATENT PENDING" not in readme:
-        raise SystemExit("README must mark patent 202510759188.6 as PATENT PENDING")
+    if "UNDER REVIEW" not in readme or "UNDER REVIEW" not in cv:
+        raise SystemExit("CCS Chemistry must stay UNDER REVIEW")
+    if "PATENT PENDING" not in readme or "PATENT PENDING" not in cv:
+        raise SystemExit("Patent 202510759188.6 must stay PATENT PENDING")
     if "[Full CV →](CV.md)" in readme:
         raise SystemExit("README must not repeat the Full CV link below the hero")
-    if "Patent Pending (Under Substantive Examination)" not in cv:
-        raise SystemExit("CV must mark patent 202510759188.6 as Patent Pending (Under Substantive Examination)")
+    if "Under Substantive Examination" not in cv:
+        raise SystemExit("CV must keep patent 202510759188.6 Under Substantive Examination")
+    if "<strong>Biophysical Chemistry</strong>" not in readme or "<em>in situ</em>" not in readme:
+        raise SystemExit("README hero must bold the research line and italicize in situ")
+    if "photocleavable" in readme or "photocleavable" in cv:
+        raise SystemExit("Use photo-cleavable rather than photocleavable")
+    if "*in situ*" not in cv:
+        raise SystemExit("CV must italicize in situ")
+    if "*Nature Communications*" not in cv or "*CCS Chemistry*" not in cv:
+        raise SystemExit("CV must italicize journal names")
     if "25 min" in readme.lower() or "25-minute" in readme.lower():
         raise SystemExit("CNCP-2026 must not include talk duration")
     for key in ("portrait", "talk", "cycling"):
