@@ -1,0 +1,369 @@
+last_updated: "2026-12-28"
+
+person:
+  name: Yida Jiang
+  github: DF-Master
+  github_url: https://github.com/DF-Master
+  title: Boya Postdoctoral Fellow
+  degree_short: Ph.D. in Physical Chemistry
+  degree_official: Doctor of Natural Science in Physical Chemistry
+  research_focus: Biophysical Chemistry
+  affiliation: College of Chemistry and Molecular Engineering, Peking University
+  location: Peking University, Beijing, China
+  address_public: Peking University, Yiheyuan Road 5th, Beijing, China
+  tagline: Photo-cross-linking chemistry for biomolecular structure, dynamics, and phase behavior.
+  summary: Yida Jiang is a Boya Postdoctoral Fellow at the College of Chemistry and Molecular Engineering, Peking University. He received the Doctor of Natural Science degree in Physical Chemistry in June 2026, with a research focus in biophysical chemistry. His work develops photo-cross-linking mass spectrometry and alkyl diazirine probes for residue-level structural analysis, conformational dynamics, and biomolecular phase separation. He also supports laboratory instrumentation, automated photoreaction hardware, and Tanglab infrastructure.
+
+contact:
+  email: jiangyida@pku.edu.cn
+  orcid: 0009-0000-0873-6272
+  orcid_url: https://orcid.org/0009-0000-0873-6272
+  blog: https://jiangyida.top
+  x_handle: "@DFMaster16"
+  x_url: https://x.com/DFMaster16
+  wechat: jiang_yida
+  qq: "476540183"
+
+research:
+  headline: Physical-chemistry principles driving biological photo-labeling
+  focus:
+    - title: Photo-cross-linking mass spectrometry
+      detail: Residue-level structural analysis enabled by the inherent MS-cleavability of diazirine photo-cross-links and side-chain fragmentation fingerprinting.
+    - title: Alkyl diazirine probes
+      detail: Functional-group-specific photo-reaction mechanisms, residue-specific cross-linking, and distance mapping, including dual-end BDG chemistry.
+    - title: Phase separation and conformational dynamics
+      detail: Controllable photo-cross-linking for protein dynamic structure, physical state, and hydration in phase-separated biomacromolecules.
+  notes:
+    - Doctoral research in biophysical chemistry developed photo-cross-linking and mass spectrometry for residue-specific protein labeling, structural elucidation, and distance mapping.
+    - The current NSFC project studies the physical state and hydration of phase-separated biomacromolecules by photo-labeling.
+  practice:
+    - Developed a multi-dimensional photo-reaction monitoring system and custom apparatus for diazirine photochemistry.
+    - Synthesized the in situ dual-diazirine BDG cross-linker associated with invention application 202510759188.6.
+    - Studied structural dynamics of HSP90-beta heat-induced aggregation and TDP-43 disease-related self-aggregation.
+    - Improved photo-cross-link identification in pLink3 using inherent cleavability, and quantified protein surface features from reporter-ion intensity.
+    - Built and operated laboratory instrumentation, automated photoreaction hardware, and Tanglab infrastructure, including a Synology NAS for the group.
+
+appointments:
+  - period: 2026.07 – present
+    role: Boya Postdoctoral Fellow
+    org: College of Chemistry and Molecular Engineering, Peking University
+    detail: Collaborating advisor Prof. Chun Tang. Continues photo-cross-linking research and supports laboratory instrumentation and operations.
+
+education:
+  - period: 2021.09 – 2026.06
+    degree: Doctor of Natural Science (Ph.D.) in Physical Chemistry
+    org: College of Chemistry and Molecular Engineering, Peking University
+    detail: Degree conferred on 2026-06-29. Research focus Biophysical Chemistry. Advisor Prof. Chun Tang.
+    dissertation: Photo-reaction mechanism discovery empowers protein multi-conformation analysis
+  - period: 2017.09 – 2021.07
+    degree: Bachelor of Chemistry (Minor in Physics)
+    org: Peking University
+    detail: College of Chemistry and Molecular Engineering. Advisor Prof. Junrong Zheng. GPA 3.85/4.0 (Top 5%).
+
+grants:
+  - period: 2025.01 – 2027.01
+    role: Principal Investigator
+    agency: National Natural Science Foundation of China, Young Scientists Fund (doctoral student project)
+    number: "224B2401"
+    title: Study of the physical state and hydration state of phase-separated biomacromolecules based on photo-labeling
+    amount: CNY 300,000
+    status: ongoing
+
+publications:
+  - id: ccs-2026
+    status: under_review
+    status_label: Submitted / Under Review
+    year: 2026
+    title: Gas-Phase Cascade Rearrangement Enables Self-Reporting Photo-Cross-Linking with Alkyl Diazirines
+    authors:
+      - name: Yida Jiang
+        marks: [co-first, co-corresponding]
+      - name: Xinyuan Lu
+        marks: [co-first]
+      - name: Haocheng Lu
+        marks: []
+      - name: Xiaohui Zhang
+        marks: []
+      - name: Runtao Zhao
+        marks: []
+      - name: Chun Tang
+        marks: [co-corresponding]
+    venue: CCS Chemistry
+    citation: CCS Chemistry, manuscript submitted
+    highlight: A gas-phase cascade rearrangement of BDG peptide adducts yields a background-free reporter ion for self-reporting alkyl diazirine photo-cross-linking.
+    doi: null
+    preprint:
+      server: openRxiv / bioRxiv
+      doi: 10.64898/2026.12.11.773248
+      url: https://doi.org/10.64898/2026.12.11.773248
+      date: 2026-12-18
+    role: Co-first and co-corresponding author
+  - id: natcomm-2026
+    status: published
+    status_label: Published
+    year: 2026
+    title: Inherent MS-cleavability of diazirine photo-cross-links enables residue-level structural analysis
+    authors:
+      - name: Yida Jiang
+        marks: [first]
+      - name: Runtao Zhao
+        marks: []
+      - name: Pengzhi Mao
+        marks: []
+      - name: Fuxiang Liang
+        marks: []
+      - name: Xinyuan Lu
+        marks: []
+      - name: Jianxiong Fan
+        marks: []
+      - name: Xinghe Zhang
+        marks: []
+      - name: Chun Tang
+        marks: []
+    venue: Nature Communications
+    citation: Nature Communications 17, 6558 (2026)
+    date: 2026-05-18
+    highlight: Side-chain fragmentation fingerprinting (sFFP) and the dual-end photocrosslinker BDG enable residue-level structural analysis from inherently cleavable diazirine photo-cross-links.
+    doi: 10.1038/s41467-026-73272-0
+    url: https://doi.org/10.1038/s41467-026-73272-0
+    role: First author
+  - id: natcomm-2024
+    status: published
+    status_label: Published
+    year: 2024
+    title: Dissecting diazirine photo-reaction mechanism for protein residue-specific cross-linking and distance mapping
+    authors:
+      - name: Yida Jiang
+        marks: [first]
+      - name: Xinghe Zhang
+        marks: []
+      - name: Honggang Nie
+        marks: []
+      - name: Jianxiong Fan
+        marks: []
+      - name: Shuangshuang Di
+        marks: []
+      - name: Hui Fu
+        marks: []
+      - name: Xiu Zhang
+        marks: []
+      - name: Lijuan Wang
+        marks: []
+      - name: Chun Tang
+        marks: []
+    venue: Nature Communications
+    citation: Nature Communications 15, 6060 (2024)
+    date: 2024-07-18
+    highlight: Diazo intermediates dominate alkyl diazirine photolysis and show a preference for polar residues.
+    doi: 10.1038/s41467-024-50315-y
+    url: https://doi.org/10.1038/s41467-024-50315-y
+    role: First author
+  - id: jcim-2024
+    status: published
+    status_label: Published
+    year: 2024
+    title: Assessment of Two Restraint Potentials for Coarse-Grained Chemical-Cross-Link-Assisted Modeling of Protein Structures
+    authors:
+      - name: Mateusz Leśniewski
+        marks: []
+      - name: Maciej Pyrka
+        marks: []
+      - name: Cezary Czaplewski
+        marks: []
+      - name: Nguyen Truong Co
+        marks: []
+      - name: Yida Jiang
+        marks: []
+      - name: Zhou Gong
+        marks: []
+      - name: Chun Tang
+        marks: []
+      - name: Adam Liwo
+        marks: []
+    venue: Journal of Chemical Information and Modeling
+    citation: Journal of Chemical Information and Modeling 64, 1377–1393 (2024)
+    date: 2024-02-26
+    highlight: Co-author contribution included cross-linker selection, original-draft writing, revision, and discussion of the modeling study.
+    doi: 10.1021/acs.jcim.3c01890
+    url: https://doi.org/10.1021/acs.jcim.3c01890
+    role: Co-author
+  - id: univchem-2018
+    status: published
+    status_label: Published
+    year: 2018
+    title: Application of Arrow-Pushing Method in the Redox Mechanism of High-Valence Metallic (Cr, Mn, Fe) Oxysalts
+    authors:
+      - name: Yida Jiang
+        marks: [first]
+      - name: Zhiwei Jiang
+        marks: []
+      - name: Bowen Qi
+        marks: []
+      - name: Bingchen Zhong
+        marks: []
+      - name: Jiang Bian
+        marks: []
+    venue: University Chemistry
+    citation: University Chemistry 33(9), 105–110 (2018)
+    highlight: Undergraduate study applying the arrow-pushing method to redox mechanisms of high-valence chromium, manganese, and iron oxysalts.
+    doi: 10.3866/PKU.DXHX201801029
+    url: https://doi.org/10.3866/PKU.DXHX201801029
+    role: First author
+
+patents:
+  - id: invention-202510759188.6
+    status: pending
+    status_label: Patent Pending (Under Substantive Examination)
+    kind: Invention patent application
+    title: Dual-end photoreactive cleavable cross-linker based on bis-diazirine and its application
+    number: 202510759188.6
+    inventors: [Chun Tang, Xinyuan Lu, Yida Jiang, Runtao Zhao]
+    applicant: Peking University
+    jurisdiction: China
+    note: Published and entered substantive examination on 2025-09-12. No grant certificate is on record.
+  - id: utility-CN222482167U
+    status: granted
+    status_label: Granted (Utility Model)
+    kind: Utility model
+    title: Multi-dimensional online photo-reaction monitoring system
+    number: CN 222482167 U
+    application_number: 202420721907.6
+    inventors: [Chun Tang, Yida Jiang, Honggang Nie]
+    jurisdiction: China
+    grant_date: 2025-02-14
+    note: Granted utility model. Inventor order follows the public About page and the Boya postdoctoral CV. First-inventor status is not claimed.
+
+talks:
+  - period: 2026-10-30
+    kind: Oral presentation
+    title: Cross-linker spacer-arm architecture
+    event: CNCP-2026, 9th Chinese Conference on Computational Proteomics, Institute of Computing Technology, Chinese Academy of Sciences, Beijing
+  - period: ""
+    kind: ""
+    title: Poster presentation
+    event: 12th AOHUPO Congress
+  - period: 2024.11
+    kind: Youth report
+    title: Best Presentation Award
+    event: 8th National Conference on Biophysical Chemistry, Chinese Chemical Society
+  - period: ""
+    kind: Invited report
+    title: Peking University presentation representative
+    event: Tsinghua-Peking University joint academic activity
+  - period: ""
+    kind: Invited report
+    title: Invited sharing
+    event: Noon forum, College of Chemistry and Molecular Engineering, Peking University
+
+awards_selected:
+  - year: "2026"
+    title: Outstanding Graduate, Peking University
+  - year: "2026"
+    title: Outstanding Graduate, Beijing
+  - year: "2025"
+    title: Peking University President Scholarship
+  - year: "2024"
+    title: National Scholarship
+  - year: "2024"
+    title: NSFC Grant 224B2401
+  - year: "2024"
+    title: Best Presentation Award, youth report, 8th National Conference on Biophysical Chemistry
+  - year: "2021"
+    title: HONOR STUDENT Degree, College of Chemistry and Molecular Engineering, Peking University
+  - year: "2021"
+    title: Outstanding Graduate
+  - year: "2019"
+    title: National Scholarship
+  - year: "2016"
+    title: National Gold Medalist, Chinese Chemistry Olympiad
+
+awards_full:
+  - year: "2026"
+    title: Outstanding Graduate, Peking University
+  - year: "2026"
+    title: Outstanding Graduate, Beijing
+  - year: "2025"
+    title: Peking University President Scholarship
+  - year: "2024"
+    title: National Scholarship
+  - year: "2024"
+    title: NSFC Grant 224B2401, Young Student Basic Research Project (doctoral students)
+  - year: "2024"
+    title: Best Presentation Award, youth report, 8th National Conference on Biophysical Chemistry
+  - year: "2021"
+    title: Outstanding Graduate, Peking University
+  - year: "2021"
+    title: Outstanding Graduate, Beijing
+  - year: "2021"
+    title: HONOR STUDENT Degree, College of Chemistry and Molecular Engineering, Peking University
+  - year: "2021"
+    title: Chemistry Star, College of Chemistry and Molecular Engineering, Peking University
+  - year: "2021"
+    title: Letter of Thanks nomination, College of Chemistry and Molecular Engineering, Peking University
+  - year: "2021"
+    title: Outstanding Undergraduate Research Training Project Award, College of Chemistry and Molecular Engineering, Peking University
+  - year: "2021"
+    title: First Prize, Peking University Challenge Cup
+  - year: "2020"
+    title: First Prize, 1st National Undergraduate Chemistry Experiment Innovation Design Competition
+  - year: "2020"
+    title: Peking University Scholarship
+  - year: "2020"
+    title: Wanhua Scholarship
+  - year: "2020"
+    title: Student Work Award
+  - year: "2019"
+    title: National Scholarship
+  - year: "2019"
+    title: Peking University Outstanding Student Cadre Award
+  - year: "2019"
+    title: Social Work Award
+  - year: "2018"
+    title: Peking University President Scholarship
+  - year: "2018"
+    title: Zhou Qifeng Scholarship
+  - year: "2018"
+    title: Merit Student Model
+  - year: "2016"
+    title: National Gold Medalist, Chinese Chemistry Olympiad, 30th Final
+  - year: "2016"
+    title: First Prize, Chinese Chemistry Olympiad
+  - year: "2015"
+    title: First Prize, Chinese Chemistry Olympiad
+
+teaching:
+  - period: 2023.09 – 2024.02
+    course: General Chemistry Experiment (B)
+    detail: Teaching assistant; lecturer Prof. Zhiwei Liu
+  - period: 2022.09 – 2023.02
+    course: Biophysical Chemistry
+    detail: Teaching assistant; lecturer Prof. Chun Tang
+  - period: 2018.09 – 2019.06
+    course: Analytical Chemistry small-class session
+    detail: Teaching assistant; lecturer Prof. Na Li
+
+side_quests:
+  - title: Laboratory instrumentation and Tanglab operations
+    detail: Supports lab instruments and operations, and has built automated photoreaction hardware with microcontroller control, 3D-printed parts, custom light sources, and remote imaging.
+  - title: AI agentic workflows and indie tooling
+    detail: Builds AI, Feishu, and WeChat bots and agentic tools, including the public project cosplay-agent and earlier personal utilities.
+  - title: Pathfinder 2e, TRPG worldbuilding, and Foundry VTT
+    detail: Hosts a Foundry VTT server, has been a Foundry VTT game master since 2019, plays Pathfinder 2e and related TRPG systems, and works on PF2e fan-creation converters.
+  - title: Strategy games, cycling, and photography
+    detail: Enjoys strategy games, cycling, and photography outside the laboratory.
+  - title: Visual design and illustration
+    detail: Keeps a working interest in visual design, illustration, and personal-site craft. The blog and this card share a warm-paper and vermilion palette.
+
+motto:
+  text: Cherish the one right before your eyes
+  source: After Yan Shu, Huan Xi Sha
+
+links:
+  cosplay_agent: https://github.com/DF-Master/cosplay-agent
+  cv: CV.md
+
+palette:
+  vermilion: "#e5554e"
+  crimson: "#8b1e24"
+  paper: "#f6efe4"
+  ink: "#2a211c"
