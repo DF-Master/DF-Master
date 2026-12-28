@@ -18,36 +18,31 @@
 
 Photo-cross-linking chemistry for biomolecular structure, dynamics, and phase behavior.
 
-| Item | Detail |
+| Work | Detail |
 |---|---|
-| **Photo-cross-linking MS** | inherent MS-cleavability & sFFP |
-| **Alkyl diazirine probes** | photo-reaction mechanisms & dual-end BDG |
-| **Phase separation** | physical state, hydration & conformational dynamics |
-| **Nat. Commun. 2026** | [sFFP + dual-end cleavable photocrosslinker BDG](https://doi.org/10.1038/s41467-026-73272-0) *(first author)* |
-| **Nat. Commun. 2024** | [alkyl diazirine photolysis via diazo intermediates](https://doi.org/10.1038/s41467-024-50315-y) *(first author)* |
-| **CCS Chemistry** | [gas-phase cascade rearrangement self-reporting cross-linking](https://doi.org/10.64898/2026.12.11.773248) *(Submitted / Under Review, co-first & co-corresponding; bioRxiv)* |
-| **Patents & talks** | Granted `CN 222482167 U` · `202510759188.6` (Patent Pending, Under Substantive Examination) · [CNCP-2026 Oral Talk](http://tanglab.cn/newsinfo/id/478.html) · CChO National Gold Medalist |
-
-[Full CV →](CV.md)
+| *Nature Communications* (2026 · **FIRST AUTHOR**) | sFFP + Dual-End Cleavable Photocrosslinker BDG ([DOI](https://doi.org/10.1038/s41467-026-73272-0)) |
+| *Nature Communications* (2024 · **FIRST AUTHOR**) | Alkyl Diazirine Photolysis via Diazo Intermediates ([DOI](https://doi.org/10.1038/s41467-024-50315-y)) |
+| *CCS Chemistry* (**UNDER REVIEW**) | Gas-Phase Cascade Rearrangement Self-Reporting XL-MS ([bioRxiv](https://doi.org/10.64898/2026.12.11.773248)) |
+| Patents & Honors | Granted `CN 222482167 U` · Invention `202510759188.6` (**PATENT PENDING**) · [CNCP-2026 Oral Talk](http://tanglab.cn/newsinfo/id/478.html) · CChO Gold Medalist |
 
 ## Beyond the Lab
 
-| | |
+| Area | Links |
 |---|---|
-| 🛠️ **Lab Hardware & Ops** | Automated photoreaction setups · [Tanglab](https://tanglab.cn) · [server notes](https://jiangyida.top/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8/) |
-| 🤖 **AI Agents & Bots** | [cosplay-agent](https://github.com/DF-Master/cosplay-agent) · [bot build log](https://jiangyida.top/2023/11/30/202311GPTBOT/) |
-| 🎲 **TRPG & Homebrew** | [Foundry VTT](https://jiangyida.top/tags/FVTT/) GM since 2019 · [Pathfinder 2e](https://jiangyida.top/2023/08/10/202308PF/) converters |
-| 🚴 **Off-Duty** | [Cycling](https://jiangyida.top/2024/08/08/202408BJCYCLE/) · [strategy games](https://jiangyida.top/2024/02/24/202401GAME/) · [photography](https://jiangyida.top/2024/12/12/202412CAMERA/) · [blog](https://jiangyida.top) |
+| 🛠️ **Lab Hardware & Ops** | Automated Photoreaction Setups · [Tang Lab](https://tanglab.cn) · [Server Notes](https://jiangyida.top/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8/) |
+| 🤖 **AI Agents & Bots** | [cosplay-agent](https://github.com/DF-Master/cosplay-agent) · [Bot Build Log](https://jiangyida.top/2023/11/30/202311GPTBOT/) |
+| 🎲 **TRPG & Homebrew** | [Foundry VTT](https://jiangyida.top/tags/FVTT/) GM Since 2019 · [Pathfinder 2e Converters](https://jiangyida.top/2023/08/10/202308PF/) |
+| 🚴 **Off-Duty** | [Cycling](https://jiangyida.top/2024/08/08/202408BJCYCLE/) · [Strategy Games](https://jiangyida.top/2024/02/24/202401GAME/) · [Photography](https://jiangyida.top/2024/12/12/202412CAMERA/) · [Blog](https://jiangyida.top) |
 
 <table border="0" width="100%">
   <tr>
-    <td width="50%" valign="top">
+    <td align="center" width="50%">
       <a href="http://tanglab.cn/newsinfo/id/478.html"><img src="images/talk.jpg" width="100%" alt="CNCP-2026 Oral Talk" /></a>
-      <p><sub><a href="http://tanglab.cn/newsinfo/id/478.html">CNCP-2026 Oral Talk, ICT CAS</a></sub></p>
+      <br /><sub><a href="http://tanglab.cn/newsinfo/id/478.html">CNCP-2026 Oral Talk, ICT CAS</a></sub>
     </td>
-    <td width="50%" valign="top">
+    <td align="center" width="50%">
       <a href="https://jiangyida.top/2024/08/08/202408BJCYCLE/"><img src="images/cycling.jpg" width="100%" alt="Cycling to the Great Wall" /></a>
-      <p><sub><a href="https://jiangyida.top/2024/08/08/202408BJCYCLE/">Cycling to the Great Wall</a></sub></p>
+      <br /><sub><a href="https://jiangyida.top/2024/08/08/202408BJCYCLE/">Cycling to the Great Wall</a></sub>
     </td>
   </tr>
 </table>

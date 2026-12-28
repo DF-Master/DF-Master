@@ -309,36 +309,31 @@ def render_readme(profile: dict) -> str:
 
 Photo-cross-linking chemistry for biomolecular structure, dynamics, and phase behavior.
 
-| Item | Detail |
+| Work | Detail |
 |---|---|
-| **Photo-cross-linking MS** | inherent MS-cleavability & sFFP |
-| **Alkyl diazirine probes** | photo-reaction mechanisms & dual-end BDG |
-| **Phase separation** | physical state, hydration & conformational dynamics |
-| **Nat. Commun. 2026** | [sFFP + dual-end cleavable photocrosslinker BDG]({nc2026['url']}) *(first author)* |
-| **Nat. Commun. 2024** | [alkyl diazirine photolysis via diazo intermediates]({nc2024['url']}) *(first author)* |
-| **CCS Chemistry** | [gas-phase cascade rearrangement self-reporting cross-linking]({ccs['preprint']['url']}) *(Submitted / Under Review, co-first & co-corresponding; bioRxiv)* |
-| **Patents & talks** | Granted `{utility['number']}` · `{invention['number']}` (Patent Pending, Under Substantive Examination) · [CNCP-2026 Oral Talk]({links['cncp_2026']}) · CChO National Gold Medalist |
-
-[Full CV →](CV.md)
+| *Nature Communications* (2026 · **FIRST AUTHOR**) | sFFP + Dual-End Cleavable Photocrosslinker BDG ([DOI]({nc2026['url']})) |
+| *Nature Communications* (2024 · **FIRST AUTHOR**) | Alkyl Diazirine Photolysis via Diazo Intermediates ([DOI]({nc2024['url']})) |
+| *CCS Chemistry* (**UNDER REVIEW**) | Gas-Phase Cascade Rearrangement Self-Reporting XL-MS ([bioRxiv]({ccs['preprint']['url']})) |
+| Patents & Honors | Granted `{utility['number']}` · Invention `{invention['number']}` (**PATENT PENDING**) · [CNCP-2026 Oral Talk]({links['cncp_2026']}) · CChO Gold Medalist |
 
 ## Beyond the Lab
 
-| | |
+| Area | Links |
 |---|---|
-| 🛠️ **Lab Hardware & Ops** | Automated photoreaction setups · [Tanglab]({links['tanglab']}) · [server notes]({links['server_notes']}) |
-| 🤖 **AI Agents & Bots** | [cosplay-agent]({links['cosplay_agent']}) · [bot build log]({links['bot_log']}) |
-| 🎲 **TRPG & Homebrew** | [Foundry VTT]({links['fvtt']}) GM since 2019 · [Pathfinder 2e]({links['trpg']}) converters |
-| 🚴 **Off-Duty** | [Cycling]({links['cycling']}) · [strategy games]({links['games']}) · [photography]({links['photography']}) · [blog]({contact['blog']}) |
+| 🛠️ **Lab Hardware & Ops** | Automated Photoreaction Setups · [Tang Lab]({links['tanglab']}) · [Server Notes]({links['server_notes']}) |
+| 🤖 **AI Agents & Bots** | [cosplay-agent]({links['cosplay_agent']}) · [Bot Build Log]({links['bot_log']}) |
+| 🎲 **TRPG & Homebrew** | [Foundry VTT]({links['fvtt']}) GM Since 2019 · [Pathfinder 2e Converters]({links['trpg']}) |
+| 🚴 **Off-Duty** | [Cycling]({links['cycling']}) · [Strategy Games]({links['games']}) · [Photography]({links['photography']}) · [Blog]({contact['blog']}) |
 
 <table border="0" width="100%">
   <tr>
-    <td width="50%" valign="top">
+    <td align="center" width="50%">
       <a href="{links['cncp_2026']}"><img src="{images['talk']}" width="100%" alt="CNCP-2026 Oral Talk" /></a>
-      <p><sub><a href="{links['cncp_2026']}">CNCP-2026 Oral Talk, ICT CAS</a></sub></p>
+      <br /><sub><a href="{links['cncp_2026']}">CNCP-2026 Oral Talk, ICT CAS</a></sub>
     </td>
-    <td width="50%" valign="top">
+    <td align="center" width="50%">
       <a href="{links['cycling']}"><img src="{images['cycling']}" width="100%" alt="Cycling to the Great Wall" /></a>
-      <p><sub><a href="{links['cycling']}">Cycling to the Great Wall</a></sub></p>
+      <br /><sub><a href="{links['cycling']}">Cycling to the Great Wall</a></sub>
     </td>
   </tr>
 </table>
@@ -484,10 +479,12 @@ def validate(profile: dict, readme: str, cv: str) -> None:
         raise SystemExit("README email badge must not be wrapped in a mailto link")
     if f"`{profile['contact']['email']}`" not in cv:
         raise SystemExit("CV must show the email address in plain text")
-    if "Submitted / Under Review" not in readme or "Submitted / Under Review" not in cv:
-        raise SystemExit("CCS Chemistry must stay Submitted / Under Review")
-    if "Patent Pending, Under Substantive Examination" not in readme:
-        raise SystemExit("README must mark patent 202510759188.6 as Patent Pending, Under Substantive Examination")
+    if "UNDER REVIEW" not in readme or "Submitted / Under Review" not in cv:
+        raise SystemExit("CCS Chemistry must stay Under Review")
+    if "PATENT PENDING" not in readme:
+        raise SystemExit("README must mark patent 202510759188.6 as PATENT PENDING")
+    if "[Full CV →](CV.md)" in readme:
+        raise SystemExit("README must not repeat the Full CV link below the hero")
     if "Patent Pending (Under Substantive Examination)" not in cv:
         raise SystemExit("CV must mark patent 202510759188.6 as Patent Pending (Under Substantive Examination)")
     if "25 min" in readme.lower() or "25-minute" in readme.lower():
