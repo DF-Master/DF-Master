@@ -332,7 +332,7 @@ Photo-cross-linking chemistry for biomolecular structure, dynamics, and phase be
 | *Nature Communications* (2026 · **FIRST AUTHOR**) | sFFP + Dual-End Cleavable Photocrosslinker BDG ([DOI]({nc2026['url']})) |
 | *Nature Communications* (2024 · **FIRST AUTHOR**) | Alkyl Diazirine Photolysis via Diazo Intermediates ([DOI]({nc2024['url']})) |
 | *CCS Chemistry* (**UNDER REVIEW**) | Gas-Phase Cascade Rearrangement Self-Reporting XL-MS ([bioRxiv]({ccs['preprint']['url']})) |
-| Patents & Honors | Granted `{utility['number']}` · Invention `{invention['number']}` (**PATENT PENDING**) · [CNCP-2026 Oral Talk]({links['cncp_2026']}) · CChO Gold Medalist |
+| Patents & Honors | Granted Patent `{utility['number']}` · Invention Application `{invention['number']}` · National Scholarship · CChO National Gold Medalist |
 
 ## Beyond the Lab
 
@@ -502,8 +502,12 @@ def validate(profile: dict, readme: str, cv: str) -> None:
         raise SystemExit("CV must show the email address in plain text")
     if "UNDER REVIEW" not in readme or "UNDER REVIEW" not in cv:
         raise SystemExit("CCS Chemistry must stay UNDER REVIEW")
-    if "PATENT PENDING" not in readme or "PATENT PENDING" not in cv:
-        raise SystemExit("Patent 202510759188.6 must stay PATENT PENDING")
+    if "PATENT PENDING" in readme:
+        raise SystemExit("README Patents & Honors row must not use the PATENT PENDING tag")
+    if "Invention Application `202510759188.6`" not in readme:
+        raise SystemExit("README must list invention application 202510759188.6")
+    if "PATENT PENDING" not in cv:
+        raise SystemExit("CV must keep patent 202510759188.6 as PATENT PENDING")
     if "[Full CV →](CV.md)" in readme:
         raise SystemExit("README must not repeat the Full CV link below the hero")
     if "Under Substantive Examination" not in cv:

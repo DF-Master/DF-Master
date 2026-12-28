@@ -24,7 +24,7 @@ Photo-cross-linking chemistry for biomolecular structure, dynamics, and phase be
 | *Nature Communications* (2026 · **FIRST AUTHOR**) | sFFP + Dual-End Cleavable Photocrosslinker BDG ([DOI](https://doi.org/10.1038/s41467-026-73272-0)) |
 | *Nature Communications* (2024 · **FIRST AUTHOR**) | Alkyl Diazirine Photolysis via Diazo Intermediates ([DOI](https://doi.org/10.1038/s41467-024-50315-y)) |
 | *CCS Chemistry* (**UNDER REVIEW**) | Gas-Phase Cascade Rearrangement Self-Reporting XL-MS ([bioRxiv](https://doi.org/10.64898/2026.12.11.773248)) |
-| Patents & Honors | Granted `CN 222482167 U` · Invention `202510759188.6` (**PATENT PENDING**) · [CNCP-2026 Oral Talk](http://tanglab.cn/newsinfo/id/478.html) · CChO Gold Medalist |
+| Patents & Honors | Granted Patent `CN 222482167 U` · Invention Application `202510759188.6` · National Scholarship · CChO National Gold Medalist |
 
 ## Beyond the Lab
 
