@@ -8,7 +8,7 @@ Research focus: Biophysical Chemistry
 College of Chemistry and Molecular Engineering, Peking University  
 Peking University, Beijing, China
 
-Email: [jiangyida@pku.edu.cn](mailto:jiangyida@pku.edu.cn)  
+Email: `jiangyida@pku.edu.cn`  
 ORCID: [0009-0000-0873-6272](https://orcid.org/0009-0000-0873-6272)  
 Blog: [https://jiangyida.top](https://jiangyida.top)  
 X: [@DFMaster16](https://x.com/DFMaster16)  
@@ -128,10 +128,10 @@ GitHub: [https://github.com/DF-Master](https://github.com/DF-Master)
 
 ## Beyond the Lab
 
-- **Laboratory instrumentation and Tanglab operations.** Supports lab instruments and operations, and has built automated photoreaction hardware with microcontroller control, 3D-printed parts, custom light sources, and remote imaging.
-- **AI agentic workflows and indie tooling.** Builds AI, Feishu, and WeChat bots and agentic tools, including [DF-Master/cosplay-agent](https://github.com/DF-Master/cosplay-agent).
-- **Pathfinder 2e, TRPG worldbuilding, and Foundry VTT.** Hosts a Foundry VTT server, has been a Foundry VTT game master since 2019, and plays Pathfinder 2e. Notes live on the [blog](https://jiangyida.top).
-- **Strategy games, cycling, and photography.** Enjoys strategy games, cycling, and photography outside the laboratory.
-- **Visual design and illustration.** Keeps a working interest in visual design, illustration, and personal-site craft.
+- **Laboratory instrumentation and Tanglab operations.** Supports lab instruments and operations, and has built automated photoreaction hardware. [Tang Lab](https://tanglab.cn) · [server notes](https://jiangyida.top/categories/%E6%9C%8D%E5%8A%A1%E5%99%A8/).
+- **AI agentic workflows and indie tooling.** Builds AI, Feishu, and WeChat bots and agentic tools, including [DF-Master/cosplay-agent](https://github.com/DF-Master/cosplay-agent) and a [bot build log](https://jiangyida.top/2023/11/30/202311GPTBOT/).
+- **Pathfinder 2e, TRPG worldbuilding, and Foundry VTT.** [Foundry VTT](https://jiangyida.top/tags/FVTT/) game master since 2019. [TRPG notes](https://jiangyida.top/2023/08/10/202308PF/).
+- **Strategy games, cycling, and photography.** [Cycling](https://jiangyida.top/2024/08/08/202408BJCYCLE/), [strategy games](https://jiangyida.top/2024/02/24/202401GAME/), and [photography](https://jiangyida.top/2024/12/12/202412CAMERA/).
+- **Visual design and illustration.** Keeps a working interest in visual design, illustration, and personal-site craft on the [blog](https://jiangyida.top).
 
 *Cherish the one right before your eyes* — Yan Shu, *Huan Xi Sha*
