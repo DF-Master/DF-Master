@@ -11,6 +11,7 @@
 <a href="https://img.imgdb.cn/item/602a8cdc3ffa7d37b36f4256.png"><img alt="QQ" src="https://img.shields.io/badge/QQ-2B2D42?style=flat-square&logo=qq&logoColor=white" /></a>
 <img alt="Email" src="https://img.shields.io/badge/Email-jiangyida%40pku.edu.cn-2B2D42?style=flat-square&logo=gmail&logoColor=white" />
 </p>
+<p><sub><em>"Cherish the one right before your eyes." — Yan Shu, Huan Xi Sha</em></sub></p>
 
 <br clear="left" />
 
@@ -46,5 +47,3 @@ Photo-cross-linking chemistry for biomolecular structure, dynamics, and phase be
     </td>
   </tr>
 </table>
-
-> *Cherish the one right before your eyes* — Yan Shu, *Huan Xi Sha*

@@ -319,6 +319,7 @@ def render_readme(profile: dict) -> str:
 <p>
 {contact_badges(profile)}
 </p>
+<p><sub><em>"{motto['text']}." — Yan Shu, Huan Xi Sha</em></sub></p>
 
 <br clear="left" />
 
@@ -354,8 +355,6 @@ Photo-cross-linking chemistry for biomolecular structure, dynamics, and phase be
     </td>
   </tr>
 </table>
-
-> *{motto['text']}* — Yan Shu, *Huan Xi Sha*
 """
 
 
@@ -487,6 +486,11 @@ def validate(profile: dict, readme: str, cv: str) -> None:
     hero = readme.split('<br clear="left" />', 1)[0]
     if "<table" in hero.lower():
         raise SystemExit("README hero must stay table-free")
+    motto_line = f'<sub><em>"{profile["motto"]["text"]}." — Yan Shu, Huan Xi Sha</em></sub>'
+    if motto_line not in hero:
+        raise SystemExit("README hero must include the motto under the badge row")
+    if readme.count(profile["motto"]["text"]) != 1:
+        raise SystemExit("README must show the motto only once")
     if "mailto:" in readme or "mailto:" in cv:
         raise SystemExit("Email must not use a mailto link")
     email_badge = "https://img.shields.io/badge/Email-jiangyida%40pku.edu.cn-2B2D42?style=flat-square&logo=gmail&logoColor=white"
