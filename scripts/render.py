@@ -256,14 +256,17 @@ def shields_text(text: str) -> str:
     return quote(text.replace("-", "--").replace("_", "__"), safe="")
 
 
-def badge(label: str, color: str, href: str, logo: str = "", message: str = "") -> str:
+def badge_src(label: str, color: str, logo: str = "", message: str = "") -> str:
     logo_query = f"&logo={quote(logo)}&logoColor=white" if logo else ""
     if message:
         path = f"{shields_text(label)}-{shields_text(message)}-{color}"
     else:
         path = f"{shields_text(label)}-{color}"
-    src = f"https://img.shields.io/badge/{path}?style=flat-square{logo_query}"
-    return f'<a href="{href}"><img alt="{label}" src="{src}" /></a>'
+    return f"https://img.shields.io/badge/{path}?style=flat-square{logo_query}"
+
+
+def badge(label: str, color: str, href: str, logo: str = "", message: str = "") -> str:
+    return f'<a href="{href}"><img alt="{label}" src="{badge_src(label, color, logo, message)}" /></a>'
 
 
 def contact_badges(profile: dict) -> str:
@@ -275,6 +278,7 @@ def contact_badges(profile: dict) -> str:
         badge("X", "2B2D42", contact["x_url"], "x"),
         badge("WeChat", "2B2D42", contact["wechat_qr_url"], "wechat"),
         badge("QQ", "2B2D42", contact["qq_qr_url"], "qq"),
+        f'<img alt="Email" src="{badge_src("Email", "2B2D42", "gmail", contact["email"])}" />',
     ]
     return "\n".join(badges)
 
@@ -282,7 +286,6 @@ def contact_badges(profile: dict) -> str:
 def render_readme(profile: dict) -> str:
     person = profile["person"]
     motto = profile["motto"]
-    grant = profile["grants"][0]
     pubs = {pub["id"]: pub for pub in profile["publications"]}
     ccs = pubs["ccs-2026"]
     nc2026 = pubs["natcomm-2026"]
@@ -294,44 +297,51 @@ def render_readme(profile: dict) -> str:
     contact = profile["contact"]
     return f"""<img align="left" src="{images['portrait']}" width="150" alt="{person['name']}" />
 
-<h3>{person['name']} &nbsp;<sub>{person['title']} · Peking University</sub></h3>
+<h3>{person['name']} &nbsp;<sub>{person['title']} · Peking University · <a href="{links['tanglab']}">Tang Lab</a></sub></h3>
 <p>Biophysical chemistry — photocleavable cross-linkers &amp; in situ protein conformational dynamics.</p>
 <p>
 {contact_badges(profile)}
 </p>
-<p>Email: <code>{contact['email']}</code> · Lab: <a href="{links['tanglab']}">Tang Lab, PKU</a></p>
 
 <br clear="left" />
 
-## Research Focus
+## Research & Highlights
 
-- **Photo-cross-linking MS** — inherent MS-cleavability & sFFP
-- **Alkyl diazirine probes** — photo-reaction mechanisms & dual-end BDG
-- **Phase separation** — physical state, hydration & conformational dynamics
+Photo-cross-linking chemistry for biomolecular structure, dynamics, and phase behavior.
 
-<sub>Advisor: Prof. Chun Tang · PI, NSFC Grant {grant['number']} · Ph.D. Physical Chemistry, PKU 2026</sub>
+| Item | Detail |
+|---|---|
+| **Photo-cross-linking MS** | inherent MS-cleavability & sFFP |
+| **Alkyl diazirine probes** | photo-reaction mechanisms & dual-end BDG |
+| **Phase separation** | physical state, hydration & conformational dynamics |
+| **Nat. Commun. 2026** | [sFFP + dual-end cleavable photocrosslinker BDG]({nc2026['url']}) *(first author)* |
+| **Nat. Commun. 2024** | [alkyl diazirine photolysis via diazo intermediates]({nc2024['url']}) *(first author)* |
+| **CCS Chemistry** | [gas-phase cascade rearrangement self-reporting cross-linking]({ccs['preprint']['url']}) *(Submitted / Under Review, co-first & co-corresponding; bioRxiv)* |
+| **Patents & talks** | Granted `{utility['number']}` · `{invention['number']}` (Patent Pending, Under Substantive Examination) · [CNCP-2026 Oral Talk]({links['cncp_2026']}) · CChO National Gold Medalist |
 
-## Selected Highlights
-
-- **Nature Communications** (2026, first author) — sFFP + dual-end cleavable photocrosslinker BDG ([DOI]({nc2026['url']}))
-- **Nature Communications** (2024, first author) — alkyl diazirine photolysis via diazo intermediates ([DOI]({nc2024['url']}))
-- **CCS Chemistry** (Submitted / Under Review, co-first & co-corresponding) — gas-phase cascade rearrangement self-reporting cross-linking ([bioRxiv]({ccs['preprint']['url']}))
-- **Patents & Recognition** — Granted patent `{utility['number']}` · Invention patent `{invention['number']}` (Patent Pending, Under Substantive Examination) · [CNCP-2026 Oral Talk]({links['cncp_2026']}) · CChO National Gold Medalist
-
-[Full publications, patents, talks & education →](CV.md)
+[Full CV →](CV.md)
 
 ## Beyond the Lab
 
-- 🛠️ **Lab Hardware & Ops** — Automated photoreaction setups · [Tanglab]({links['tanglab']}) · [server notes]({links['server_notes']})
-- 🤖 **AI Agents & Bots** — [cosplay-agent]({links['cosplay_agent']}) · [bot build log]({links['bot_log']})
-- 🎲 **TRPG & Homebrew** — [Foundry VTT]({links['fvtt']}) GM since 2019 · [Pathfinder 2e]({links['trpg']}) converters
-- 🚴 **Off-Duty** — [Cycling]({links['cycling']}) · [strategy games]({links['games']}) · [photography]({links['photography']}) · [blog]({contact['blog']})
+| | |
+|---|---|
+| 🛠️ **Lab Hardware & Ops** | Automated photoreaction setups · [Tanglab]({links['tanglab']}) · [server notes]({links['server_notes']}) |
+| 🤖 **AI Agents & Bots** | [cosplay-agent]({links['cosplay_agent']}) · [bot build log]({links['bot_log']}) |
+| 🎲 **TRPG & Homebrew** | [Foundry VTT]({links['fvtt']}) GM since 2019 · [Pathfinder 2e]({links['trpg']}) converters |
+| 🚴 **Off-Duty** | [Cycling]({links['cycling']}) · [strategy games]({links['games']}) · [photography]({links['photography']}) · [blog]({contact['blog']}) |
 
-<p align="center">
-  <a href="{links['cncp_2026']}"><img src="{images['talk']}" width="49%" alt="CNCP-2026 Oral Talk" /></a>
-  <a href="{links['cycling']}"><img src="{images['cycling']}" width="49%" alt="Cycling to the Great Wall" /></a>
-</p>
-<p align="center"><sub>Left: <a href="{links['cncp_2026']}">CNCP-2026 Oral Talk, ICT CAS</a> · Right: <a href="{links['cycling']}">Cycling to the Great Wall</a></sub></p>
+<table border="0" width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <a href="{links['cncp_2026']}"><img src="{images['talk']}" width="100%" alt="CNCP-2026 Oral Talk" /></a>
+      <p><sub><a href="{links['cncp_2026']}">CNCP-2026 Oral Talk, ICT CAS</a></sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="{links['cycling']}"><img src="{images['cycling']}" width="100%" alt="Cycling to the Great Wall" /></a>
+      <p><sub><a href="{links['cycling']}">Cycling to the Great Wall</a></sub></p>
+    </td>
+  </tr>
+</table>
 
 > *{motto['text']}* — Yan Shu, *Huan Xi Sha*
 """
@@ -462,12 +472,16 @@ def validate(profile: dict, readme: str, cv: str) -> None:
     assert_clean(readme, "README.md")
     assert_clean(cv, "CV.md")
 
-    if "<table" in readme.lower():
-        raise SystemExit("README.md must not use HTML tables")
+    hero = readme.split('<br clear="left" />', 1)[0]
+    if "<table" in hero.lower():
+        raise SystemExit("README hero must stay table-free")
     if "mailto:" in readme or "mailto:" in cv:
-        raise SystemExit("Email must be shown as plain text, not a mailto link")
-    if f"<code>{profile['contact']['email']}</code>" not in readme:
-        raise SystemExit("README must show the email address in plain text")
+        raise SystemExit("Email must not use a mailto link")
+    email_badge = "https://img.shields.io/badge/Email-jiangyida%40pku.edu.cn-2B2D42?style=flat-square&logo=gmail&logoColor=white"
+    if email_badge not in readme:
+        raise SystemExit("README must show the email address on a non-mailto badge")
+    if f'<a href="mailto:' in readme:
+        raise SystemExit("README email badge must not be wrapped in a mailto link")
     if f"`{profile['contact']['email']}`" not in cv:
         raise SystemExit("CV must show the email address in plain text")
     if "Submitted / Under Review" not in readme or "Submitted / Under Review" not in cv:
