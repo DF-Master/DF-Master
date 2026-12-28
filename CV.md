@@ -1,4 +1,4 @@
-[← Back to Profile Overview](README.md)
+[← Back to Overview](README.md)
 
 # Yida Jiang
 
@@ -11,28 +11,12 @@ Peking University, Beijing, China
 Email: [jiangyida@pku.edu.cn](mailto:jiangyida@pku.edu.cn)  
 ORCID: [0009-0000-0873-6272](https://orcid.org/0009-0000-0873-6272)  
 Blog: [https://jiangyida.top](https://jiangyida.top)  
-X (Twitter): [@DFMaster16](https://x.com/DFMaster16)  
+X: [@DFMaster16](https://x.com/DFMaster16)  
 WeChat: [jiang_yida](https://img.imgdb.cn/item/602a8bea3ffa7d37b36ee8a8.png)  
 QQ: [476540183](https://img.imgdb.cn/item/602a8cdc3ffa7d37b36f4256.png)  
 GitHub: [https://github.com/DF-Master](https://github.com/DF-Master)
 
 Last updated: 2026-12-28
-
-## Research Summary
-
-Yida Jiang is a Boya Postdoctoral Fellow at the College of Chemistry and Molecular Engineering, Peking University. He received the Doctor of Natural Science degree in Physical Chemistry in June 2026, with a research focus in biophysical chemistry. His work develops photo-cross-linking mass spectrometry and alkyl diazirine probes for residue-level structural analysis, conformational dynamics, and biomolecular phase separation. He also supports laboratory instrumentation, automated photoreaction hardware, and Tanglab infrastructure.
-
-- **Photo-cross-linking mass spectrometry.** Residue-level structural analysis enabled by the inherent MS-cleavability of diazirine photo-cross-links and side-chain fragmentation fingerprinting.
-- **Alkyl diazirine probes.** Functional-group-specific photo-reaction mechanisms, residue-specific cross-linking, and distance mapping, including dual-end BDG chemistry.
-- **Phase separation and conformational dynamics.** Controllable photo-cross-linking for protein dynamic structure, physical state, and hydration in phase-separated biomacromolecules.
-
-### Laboratory practice
-
-- Developed a multi-dimensional photo-reaction monitoring system and custom apparatus for diazirine photochemistry.
-- Synthesized the in situ dual-diazirine BDG cross-linker associated with invention application 202510759188.6.
-- Studied structural dynamics of HSP90-beta heat-induced aggregation and TDP-43 disease-related self-aggregation.
-- Improved photo-cross-link identification in pLink3 using inherent cleavability, and quantified protein surface features from reporter-ion intensity.
-- Built and operated laboratory instrumentation, automated photoreaction hardware, and Tanglab infrastructure, including a Synology NAS for the group.
 
 ## Appointments
 
@@ -45,9 +29,9 @@ Yida Jiang is a Boya Postdoctoral Fellow at the College of Chemistry and Molecul
 
 ## Research Funding
 
-- **2025.01 – 2027.01.** Principal Investigator, National Natural Science Foundation of China, Young Scientists Fund (doctoral student project) 224B2401. *Study of the physical state and hydration state of phase-separated biomacromolecules based on photo-labeling*. CNY 300,000. Status: ongoing.
+- **2025.01 – 2027.01.** Principal Investigator, National Natural Science Foundation of China, Young Scientists Fund (doctoral student project), NSFC Grant 224B2401. *Study of the physical state and hydration state of phase-separated biomacromolecules based on photo-labeling*. CNY 300,000. Status: ongoing.
 
-## Publications and Preprints
+## Publications & Preprints
 
 1. **Yida Jiang**‡\*, Xinyuan Lu‡, Haocheng Lu, Xiaohui Zhang, Runtao Zhao, and Chun Tang\*. [Gas-Phase Cascade Rearrangement Enables Self-Reporting Photo-Cross-Linking with Alkyl Diazirines](https://doi.org/10.64898/2026.12.11.773248). *CCS Chemistry, manuscript submitted*.
    **Submitted / Under Review.** Co-first and co-corresponding author.
@@ -93,7 +77,7 @@ Yida Jiang is a Boya Postdoctoral Fellow at the College of Chemistry and Molecul
    Related application number listed on the 2025 one-page CV: 202420721907.6.
    Granted utility model. Inventor order follows the public About page and the Boya postdoctoral CV. First-inventor status is not claimed.
 
-## Academic Talks and Posters
+## Selected Presentations
 
 - **2026-10-30.** Oral presentation: Cross-linker spacer-arm architecture. CNCP-2026, 9th Chinese Conference on Computational Proteomics, Institute of Computing Technology, Chinese Academy of Sciences, Beijing.
 - Poster presentation. 12th AOHUPO Congress.
@@ -107,7 +91,7 @@ Yida Jiang is a Boya Postdoctoral Fellow at the College of Chemistry and Molecul
 - **2022.09 – 2023.02.** Biophysical Chemistry. Teaching assistant; lecturer Prof. Chun Tang.
 - **2018.09 – 2019.06.** Analytical Chemistry small-class session. Teaching assistant; lecturer Prof. Na Li.
 
-## Honors and Awards
+## Honors & Awards
 
 - **2026.** Outstanding Graduate, Peking University
 - **2026.** Outstanding Graduate, Beijing
@@ -136,6 +120,14 @@ Yida Jiang is a Boya Postdoctoral Fellow at the College of Chemistry and Molecul
 - **2016.** First Prize, Chinese Chemistry Olympiad
 - **2015.** First Prize, Chinese Chemistry Olympiad
 
+## Laboratory Instrumentation & Technical Skills
+
+- Developed a multi-dimensional photo-reaction monitoring system and custom apparatus for diazirine photochemistry.
+- Synthesized the in situ dual-diazirine BDG cross-linker associated with invention application 202510759188.6.
+- Studied structural dynamics of HSP90-beta heat-induced aggregation and TDP-43 disease-related self-aggregation.
+- Improved photo-cross-link identification in pLink3 using inherent cleavability, and quantified protein surface features from reporter-ion intensity.
+- Built and operated laboratory instrumentation, automated photoreaction hardware, and Tanglab infrastructure, including a Synology NAS for the group.
+
 ## Beyond the Lab
 
 - **Laboratory instrumentation and Tanglab operations.** Supports lab instruments and operations, and has built automated photoreaction hardware with microcontroller control, 3D-printed parts, custom light sources, and remote imaging.
@@ -144,6 +136,6 @@ Yida Jiang is a Boya Postdoctoral Fellow at the College of Chemistry and Molecul
 - **Strategy games, cycling, and photography.** Enjoys strategy games, cycling, and photography outside the laboratory.
 - **Visual design and illustration.** Keeps a working interest in visual design, illustration, and personal-site craft.
 
-*Cherish the one right before your eyes* — After Yan Shu, Huan Xi Sha
+*Cherish the one right before your eyes* — after Yan Shu, *Huan Xi Sha*
 
-[← Back to Profile Overview](README.md)
+[← Back to Overview](README.md)

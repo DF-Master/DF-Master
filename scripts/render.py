@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Render the academic poster, README, and CV from data/profile.yml.
+"""Render README.md and CV.md from data/profile.yml.
 
 The generator uses only the Python standard library. Re-running it is
-idempotent: the same profile data always produces the same README.md,
-CV.md, and SVG posters.
+idempotent: the same profile data always produces the same Markdown files.
 
 Usage:
     python3 scripts/render.py
@@ -13,14 +12,11 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
-from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "profile.yml"
 README_PATH = ROOT / "README.md"
 CV_PATH = ROOT / "CV.md"
-POSTER_LIGHT = ROOT / "assets" / "poster-light.svg"
-POSTER_DARK = ROOT / "assets" / "poster-dark.svg"
 
 FORBIDDEN_SNIPPETS = (
     "18858189621",
@@ -31,42 +27,10 @@ FORBIDDEN_SNIPPETS = (
     "沈杨翊",
     "accepted",
     "Published in CCS",
+    "<svg",
+    "<picture",
+    "<img",
 )
-
-THEMES = {
-    "light": {
-        "bg": "#f6efe4",
-        "panel": "#fffaf3",
-        "ink": "#2a211c",
-        "muted": "#6d5c52",
-        "crimson": "#8b1e24",
-        "vermilion": "#e5554e",
-        "rule": "#d8c7b2",
-        "rail": "#8b1e24",
-        "chip_bg": "#f3e2d4",
-        "chip_ink": "#8b1e24",
-        "motif": "#8b1e24",
-        "motif_soft": "#e5554e",
-        "motif_fade": "#d9c4ae",
-        "footer": "#efe4d4",
-    },
-    "dark": {
-        "bg": "#14110f",
-        "panel": "#1c1815",
-        "ink": "#f4eadc",
-        "muted": "#c9b7a6",
-        "crimson": "#f0b2a8",
-        "vermilion": "#e5554e",
-        "rule": "#3d332c",
-        "rail": "#8b1e24",
-        "chip_bg": "#2a211c",
-        "chip_ink": "#f0b2a8",
-        "motif": "#e8a399",
-        "motif_soft": "#e5554e",
-        "motif_fade": "#4a3b34",
-        "footer": "#1a1613",
-    },
-}
 
 
 def parse_scalar(raw: str):
@@ -177,10 +141,7 @@ def load_yaml(path: Path) -> dict:
                 item = {key.strip(): parse_scalar(value.strip()) if value.strip() else None}
                 if index < len(rows) and rows[index][0] > indent:
                     nested, index = parse_map(index, rows[index][0])
-                    if item[key.strip()] is None and key.strip() in nested:
-                        item.update(nested)
-                    else:
-                        item.update(nested)
+                    item.update(nested)
                 items.append(item)
                 continue
             if rest:
@@ -200,10 +161,6 @@ def load_yaml(path: Path) -> dict:
 
 def load_profile() -> dict:
     return load_yaml(DATA_PATH)
-
-
-def xml(text: object) -> str:
-    return escape(str(text), {'"': "&quot;", "'": "&apos;"})
 
 
 def author_markdown(authors: list[dict]) -> str:
@@ -227,10 +184,14 @@ def author_markdown(authors: list[dict]) -> str:
     return ", ".join(parts[:-1]) + ", and " + parts[-1]
 
 
+def publication_link(pub: dict) -> str:
+    return pub.get("url") or (pub.get("preprint") or {}).get("url") or ""
+
+
 def publication_line(pub: dict, index: int) -> str:
     authors = author_markdown(pub["authors"])
     citation = pub.get("citation") or f"{pub['venue']} ({pub['year']})"
-    link = pub.get("url") or (pub.get("preprint") or {}).get("url")
+    link = publication_link(pub)
     title = f"[{pub['title']}]({link})" if link else pub["title"]
     lines = [
         f"{index}. {authors}. {title}. *{citation}*.",
@@ -289,16 +250,16 @@ def talk_line(item: dict) -> str:
     return f"- {prefix}{label}{item['title']}. {item['event']}."
 
 
-def quick_links(profile: dict) -> str:
+def contact_bar(profile: dict) -> str:
     contact = profile["contact"]
     return (
-        f"[Full Academic CV](CV.md) · "
-        f"[Blog]({contact['blog']}) · "
-        f"[ORCID]({contact['orcid_url']}) · "
-        f"[Email](mailto:{contact['email']}) · "
-        f"[X ({contact['x_handle']})]({contact['x_url']}) · "
-        f"WeChat: [{contact['wechat']}]({contact['wechat_qr_url']}) · "
-        f"QQ: [{contact['qq']}]({contact['qq_qr_url']})"
+        f"**[Full Academic CV →](CV.md)** · "
+        f"**[Blog]({contact['blog']})** · "
+        f"**[ORCID]({contact['orcid_url']})** · "
+        f"**[Email](mailto:{contact['email']})** · "
+        f"**[X]({contact['x_url']})** · "
+        f"**WeChat:** [{contact['wechat']}]({contact['wechat_qr_url']}) · "
+        f"**QQ:** [{contact['qq']}]({contact['qq_qr_url']})"
     )
 
 
@@ -312,42 +273,56 @@ def render_readme(profile: dict) -> str:
     nc2024 = pubs["natcomm-2024"]
     utility = next(p for p in profile["patents"] if p["status"] == "granted")
     invention = next(p for p in profile["patents"] if p["status"] == "pending")
-    return f"""<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/poster-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/poster-light.svg">
-  <img alt="{person['name']} — academic header" src="assets/poster-light.svg" width="100%">
-</picture>
+    return f"""# {person['name']}
 
-# {person['name']}
+**{person['title']}** · {person['affiliation']}
 
-**{person['title']}** · Peking University
+{person['degree_short']} *({person['research_focus']})* · Beijing, China
 
-{quick_links(profile)}
+*{person['tagline']}*
 
-## About / Research
+{contact_bar(profile)}
 
-Boya Postdoctoral Fellow at the College of Chemistry and Molecular Engineering, Peking University. Ph.D. in Physical Chemistry (Biophysical Chemistry; advisor Prof. Chun Tang).
-Research: photo-cross-linking MS, alkyl diazirine probes, and biomolecular phase separation and dynamics. PI of [NSFC Grant {grant['number']}](CV.md).
+Every channel above is a direct link, including the WeChat and QQ QR codes.
 
-## Selected Highlights
+## Research
 
-- [*CCS Chemistry*]({ccs['preprint']['url']}) (Submitted / Under Review) — [{ccs['title']}]({ccs['preprint']['url']}). [bioRxiv / openRxiv Preprint]({ccs['preprint']['url']})
-- [*Nature Communications* 17, 6558 (2026)]({nc2026['url']}) — [{nc2026['title']}]({nc2026['url']})
-- [*Nature Communications* 15, 6060 (2024)]({nc2024['url']}) — [{nc2024['title']}]({nc2024['url']})
-- Patents: Granted Utility Model (`{utility['number']}`) · Invention Patent Pending (`{invention['number']}`)
-- → Full publication list, patents, education, talks, and honors: **[Read Full Academic CV](CV.md)**
+- Photo-cross-linking mass spectrometry (inherent MS-cleavability, sFFP)
+- Alkyl diazirine photo-reaction mechanisms & dual-end BDG probes
+- Physical state, hydration, and conformational dynamics of phase-separated biomacromolecules
+
+Doctoral advisor: Prof. Chun Tang.  
+PI of NSFC Grant `{grant['number']}`.
+
+## Selected Works
+
+- **2026** · *CCS Chemistry* *(Submitted / Under Review)* — [{ccs['title']}]({ccs['preprint']['url']})  
+  *co-first & co-corresponding; openRxiv / bioRxiv preprint*
+- **2026** · *Nature Communications* 17, 6558 — [{nc2026['title']}]({nc2026['url']})  
+  *first author*
+- **2024** · *Nature Communications* 15, 6060 — [{nc2024['title']}]({nc2024['url']})  
+  *first author*
+- **Patents** — Granted Utility Model (`{utility['number']}`) · Invention Patent Pending (`{invention['number']}`, under substantive examination)
+
+See all publications, patents, education, talks, and honors in the **[Full Academic CV](CV.md)**.
 
 ## Beyond the Lab
 
-- Automated lab hardware and Tanglab instrumentation, plus indie tools such as [{person['github']}/cosplay-agent]({profile['links']['cosplay_agent']}).
-- Pathfinder 2e worldbuilding and Foundry VTT game mastering; notes and side projects live on the [blog]({profile['contact']['blog']}).
-- Strategy games, cycling, and photography, with a lasting interest in visual design and illustration.
+- Automated photoreaction hardware, lab instrumentation & Tanglab infrastructure
+- AI agentic workflows & indie bots ([{person['github']}/cosplay-agent]({profile['links']['cosplay_agent']}))
+- Foundry VTT game master (since 2019), Pathfinder 2e worldbuilding & homebrew converters
+- Strategy games, cycling, photography, and visual design ([{person_blog_label(profile)}]({profile['contact']['blog']}))
 
-> *{motto['text']}*  
-> — {motto['source']}
+> *{motto['text']}* — after Yan Shu, *Huan Xi Sha*
 
-Generated from [`data/profile.yml`](data/profile.yml). Refresh with `python3 scripts/render.py`. See [`UPDATE.md`](UPDATE.md).
+---
+
+Last updated {profile['last_updated']}. Facts live in [`data/profile.yml`](data/profile.yml). See [`UPDATE.md`](UPDATE.md).
 """
+
+
+def person_blog_label(profile: dict) -> str:
+    return profile["contact"]["blog"].replace("https://", "")
 
 
 def render_cv(profile: dict) -> str:
@@ -366,8 +341,9 @@ def render_cv(profile: dict) -> str:
     education = "\n".join(education_line(item) for item in profile["education"])
     grants = "\n".join(
         (
-            f"- **{item['period']}.** {item['role']}, {item['agency']} "
-            f"{item['number']}. *{item['title']}*. {item['amount']}. Status: {item['status']}."
+            f"- **{item['period']}.** {item['role']}, {item['agency']}, "
+            f"NSFC Grant {item['number']}. "
+            f"*{item['title']}*. {item['amount']}. Status: {item['status']}."
         )
         for item in profile["grants"]
     )
@@ -379,11 +355,8 @@ def render_cv(profile: dict) -> str:
         f"- **{item['period']}.** {item['course']}. {item['detail']}."
         for item in profile["teaching"]
     )
-    focus = "\n".join(
-        f"- **{item['title']}.** {item['detail']}" for item in profile["research"]["focus"]
-    )
     practice = "\n".join(f"- {item}" for item in profile["research"]["practice"])
-    return f"""[← Back to Profile Overview](README.md)
+    return f"""[← Back to Overview](README.md)
 
 # {person['name']}
 
@@ -396,22 +369,12 @@ Research focus: {person['research_focus']}
 Email: [{contact['email']}](mailto:{contact['email']})  
 ORCID: [{contact['orcid']}]({contact['orcid_url']})  
 Blog: [{contact['blog']}]({contact['blog']})  
-X (Twitter): [{contact['x_handle']}]({contact['x_url']})  
+X: [{contact['x_handle']}]({contact['x_url']})  
 WeChat: [{contact['wechat']}]({contact['wechat_qr_url']})  
 QQ: [{contact['qq']}]({contact['qq_qr_url']})  
 GitHub: [{person['github_url']}]({person['github_url']})
 
 Last updated: {profile['last_updated']}
-
-## Research Summary
-
-{person['summary']}
-
-{focus}
-
-### Laboratory practice
-
-{practice}
 
 ## Appointments
 
@@ -425,7 +388,7 @@ Last updated: {profile['last_updated']}
 
 {grants}
 
-## Publications and Preprints
+## Publications & Preprints
 
 {pubs}
 
@@ -433,7 +396,7 @@ Last updated: {profile['last_updated']}
 
 {patents}
 
-## Academic Talks and Posters
+## Selected Presentations
 
 {talks}
 
@@ -441,89 +404,26 @@ Last updated: {profile['last_updated']}
 
 {teaching}
 
-## Honors and Awards
+## Honors & Awards
 
 {awards}
+
+## Laboratory Instrumentation & Technical Skills
+
+{practice}
 
 ## Beyond the Lab
 
 - **Laboratory instrumentation and Tanglab operations.** Supports lab instruments and operations, and has built automated photoreaction hardware with microcontroller control, 3D-printed parts, custom light sources, and remote imaging.
-- **AI agentic workflows and indie tooling.** Builds AI, Feishu, and WeChat bots and agentic tools, including [{profile['person']['github']}/cosplay-agent]({profile['links']['cosplay_agent']}).
-- **Pathfinder 2e, TRPG worldbuilding, and Foundry VTT.** Hosts a Foundry VTT server, has been a Foundry VTT game master since 2019, and plays Pathfinder 2e. Notes live on the [blog]({profile['contact']['blog']}).
+- **AI agentic workflows and indie tooling.** Builds AI, Feishu, and WeChat bots and agentic tools, including [{person['github']}/cosplay-agent]({profile['links']['cosplay_agent']}).
+- **Pathfinder 2e, TRPG worldbuilding, and Foundry VTT.** Hosts a Foundry VTT server, has been a Foundry VTT game master since 2019, and plays Pathfinder 2e. Notes live on the [blog]({contact['blog']}).
 - **Strategy games, cycling, and photography.** Enjoys strategy games, cycling, and photography outside the laboratory.
 - **Visual design and illustration.** Keeps a working interest in visual design, illustration, and personal-site craft.
 
-*{profile['motto']['text']}* — {profile['motto']['source']}
+*{profile['motto']['text']}* — after Yan Shu, *Huan Xi Sha*
 
-[← Back to Profile Overview](README.md)
+[← Back to Overview](README.md)
 """
-
-
-def poster_svg(profile: dict, theme_name: str) -> str:
-    theme = THEMES[theme_name]
-    person = profile["person"]
-    motto = profile["motto"]
-    width, height = 1200, 280
-
-    def t(x, y, text, size, fill, family, weight="400", anchor="start", italic=False, spacing=None):
-        style = [
-            f'x="{x}"',
-            f'y="{y}"',
-            f'fill="{fill}"',
-            f'font-size="{size}"',
-            f'font-family="{family}"',
-            f'font-weight="{weight}"',
-            f'text-anchor="{anchor}"',
-        ]
-        if italic:
-            style.append('font-style="italic"')
-        if spacing is not None:
-            style.append(f'letter-spacing="{spacing}"')
-        return f'<text {" ".join(style)}>{xml(text)}</text>'
-
-    serif = "Noto Serif, Liberation Serif, Times New Roman, Times, serif"
-    sans = "Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif"
-
-    sticks = [
-        (868, 28), (886, 48), (904, 22), (922, 70), (940, 36),
-        (958, 58), (976, 18), (994, 44), (1012, 76), (1030, 26),
-        (1048, 54), (1066, 32), (1084, 66), (1102, 24), (1120, 40),
-    ]
-    stick_svg = []
-    baseline = 222
-    for x, h in sticks:
-        stick_svg.append(
-            f'<line x1="{x}" y1="{baseline}" x2="{x}" y2="{baseline - h}" '
-            f'stroke="{theme["motif"]}" stroke-width="3" stroke-linecap="round"/>'
-        )
-
-    svg = f"""<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
-  <title id="title">{xml(person["name"])} academic header</title>
-  <desc id="desc">{xml(person["title"])} at Peking University. Physical Chemistry, biophysical chemistry, photo-cross-linking mass spectrometry.</desc>
-  <rect width="{width}" height="{height}" fill="{theme["bg"]}"/>
-  <rect x="16" y="16" width="1168" height="248" rx="16" fill="{theme["panel"]}" stroke="{theme["rule"]}" stroke-width="1.5"/>
-  <rect x="16" y="16" width="10" height="248" rx="4" fill="{theme["rail"]}"/>
-
-  {t(52, 52, "PEKING UNIVERSITY", 12, theme["vermilion"], sans, "700", spacing="1.8")}
-  {t(52, 112, person["name"], 46, theme["crimson"], serif, "700")}
-  {t(52, 148, person["title"] + "  ·  Peking University", 18, theme["ink"], sans, "600")}
-  {t(52, 176, "Physical Chemistry (Biophysical Chemistry)  ·  Photo-Cross-Linking MS", 15, theme["muted"], sans, "500")}
-  {t(52, 226, motto["text"], 15, theme["crimson"], serif, "400", italic=True)}
-  {t(52, 248, motto["source"], 12, theme["muted"], sans, "400")}
-
-  <g>
-    <path d="M848 78 C 878 42, 908 114, 938 78 S 998 42, 1028 78 S 1088 114, 1118 78" fill="none" stroke="{theme["vermilion"]}" stroke-width="2.2"/>
-    <path d="M848 92 C 878 62, 908 122, 938 92 S 998 62, 1028 92 S 1088 122, 1118 92" fill="none" stroke="{theme["motif_fade"]}" stroke-width="1.4"/>
-    <circle cx="848" cy="78" r="5" fill="{theme["vermilion"]}"/>
-    <line x1="848" y1="222" x2="1140" y2="222" stroke="{theme["rule"]}" stroke-width="1.4"/>
-    {''.join(stick_svg)}
-    {t(1140, 244, "m/z", 12, theme["muted"], sans, "600", "end")}
-  </g>
-</svg>
-"""
-    return svg
-
 
 
 def assert_clean(text: str, label: str) -> None:
@@ -541,7 +441,6 @@ def assert_clean(text: str, label: str) -> None:
 
 
 def write_if_changed(path: Path, content: str) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists() and path.read_text(encoding="utf-8") == content:
         return
     path.write_text(content, encoding="utf-8")
@@ -551,19 +450,17 @@ def main() -> int:
     profile = load_profile()
     readme = render_readme(profile)
     cv = render_cv(profile)
-    light = poster_svg(profile, "light")
-    dark = poster_svg(profile, "dark")
 
     assert_clean(readme, "README.md")
     assert_clean(cv, "CV.md")
-    assert_clean(light, "poster-light.svg")
-    assert_clean(dark, "poster-dark.svg")
+
+    line_count = len(readme.splitlines())
+    if not 45 <= line_count <= 65:
+        raise SystemExit(f"README.md must be 45-65 lines, got {line_count}")
 
     write_if_changed(README_PATH, readme)
     write_if_changed(CV_PATH, cv)
-    write_if_changed(POSTER_LIGHT, light)
-    write_if_changed(POSTER_DARK, dark)
-    print("Rendered README.md, CV.md, assets/poster-light.svg, assets/poster-dark.svg")
+    print(f"Rendered README.md ({line_count} lines) and CV.md")
     return 0
 
 
