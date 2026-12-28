@@ -230,8 +230,10 @@ def author_markdown(authors: list[dict]) -> str:
 def publication_line(pub: dict, index: int) -> str:
     authors = author_markdown(pub["authors"])
     citation = pub.get("citation") or f"{pub['venue']} ({pub['year']})"
+    link = pub.get("url") or (pub.get("preprint") or {}).get("url")
+    title = f"[{pub['title']}]({link})" if link else pub["title"]
     lines = [
-        f"{index}. {authors}. {pub['title']}. *{citation}*.",
+        f"{index}. {authors}. {title}. *{citation}*.",
         f"   **{pub['status_label']}.** {pub['role']}." if pub.get("role") else f"   **{pub['status_label']}.**",
     ]
     if pub.get("date") and pub.get("status") == "published":
@@ -287,120 +289,64 @@ def talk_line(item: dict) -> str:
     return f"- {prefix}{label}{item['title']}. {item['event']}."
 
 
+def quick_links(profile: dict) -> str:
+    contact = profile["contact"]
+    return (
+        f"[Full Academic CV](CV.md) · "
+        f"[Blog]({contact['blog']}) · "
+        f"[ORCID]({contact['orcid_url']}) · "
+        f"[Email](mailto:{contact['email']}) · "
+        f"[X ({contact['x_handle']})]({contact['x_url']}) · "
+        f"WeChat: [{contact['wechat']}]({contact['wechat_qr_url']}) · "
+        f"QQ: [{contact['qq']}]({contact['qq_qr_url']})"
+    )
+
+
 def render_readme(profile: dict) -> str:
     person = profile["person"]
-    contact = profile["contact"]
     motto = profile["motto"]
-    pubs = "\n\n".join(
-        publication_line(pub, i) for i, pub in enumerate(profile["publications"], 1)
-    )
-    patents = "\n\n".join(
-        patent_line(patent, i) for i, patent in enumerate(profile["patents"], 1)
-    )
-    focus = "\n".join(
-        f"- **{item['title']}.** {item['detail']}" for item in profile["research"]["focus"]
-    )
-    practice = "\n".join(f"- {item}" for item in profile["research"]["practice"])
-    education = "\n".join(education_line(item) for item in profile["education"])
-    appointments = "\n".join(
-        f"- **{item['period']}.** {item['role']}, {item['org']}. {item['detail']}"
-        for item in profile["appointments"]
-    )
-    awards = "\n".join(
-        f"- **{item['year']}.** {item['title']}" for item in profile["awards_selected"]
-    )
-    talks = "\n".join(talk_line(item) for item in profile["talks"][:3])
-    quests = "\n".join(
-        f"- **{item['title']}.** {item['detail']}" for item in profile["side_quests"]
-    )
     grant = profile["grants"][0]
-    dissertation = profile["education"][0]["dissertation"]
+    pubs = {pub["id"]: pub for pub in profile["publications"]}
+    ccs = pubs["ccs-2026"]
+    nc2026 = pubs["natcomm-2026"]
+    nc2024 = pubs["natcomm-2024"]
+    utility = next(p for p in profile["patents"] if p["status"] == "granted")
+    invention = next(p for p in profile["patents"] if p["status"] == "pending")
     return f"""<picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/poster-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/poster-light.svg">
-  <img alt="{person['name']} — academic poster" src="assets/poster-light.svg" width="100%">
+  <img alt="{person['name']} — academic header" src="assets/poster-light.svg" width="100%">
 </picture>
 
 # {person['name']}
 
-**{person['title']}** · {person['degree_official']}  
-Research focus: {person['research_focus']}  
-{person['affiliation']} · {person['location']}
+**{person['title']}** · Peking University
 
-{person['tagline']}
+{quick_links(profile)}
 
-[Academic CV](CV.md) · [Blog]({contact['blog']}) · [ORCID]({contact['orcid_url']}) · [GitHub]({person['github_url']})
+## About / Research
 
-Last updated: {profile['last_updated']}
+Boya Postdoctoral Fellow at the College of Chemistry and Molecular Engineering, Peking University. Ph.D. in Physical Chemistry (Biophysical Chemistry; advisor Prof. Chun Tang).
+Research: photo-cross-linking MS, alkyl diazirine probes, and biomolecular phase separation and dynamics. PI of [NSFC Grant {grant['number']}](CV.md).
 
-## Contact
+## Selected Highlights
 
-| Channel | Detail |
-|---|---|
-| Email | [{contact['email']}](mailto:{contact['email']}) |
-| ORCID | [{contact['orcid']}]({contact['orcid_url']}) |
-| Blog | [{contact['blog']}]({contact['blog']}) |
-| X (Twitter) | [{contact['x_handle']}]({contact['x_url']}) |
-| WeChat | `{contact['wechat']}` |
-| QQ | `{contact['qq']}` |
-| Affiliation | {person['location']} |
+- [*CCS Chemistry*]({ccs['preprint']['url']}) (Submitted / Under Review) — [{ccs['title']}]({ccs['preprint']['url']}). [bioRxiv / openRxiv Preprint]({ccs['preprint']['url']})
+- [*Nature Communications* 17, 6558 (2026)]({nc2026['url']}) — [{nc2026['title']}]({nc2026['url']})
+- [*Nature Communications* 15, 6060 (2024)]({nc2024['url']}) — [{nc2024['title']}]({nc2024['url']})
+- Patents: Granted Utility Model (`{utility['number']}`) · Invention Patent Pending (`{invention['number']}`)
+- → Full publication list, patents, education, talks, and honors: **[Read Full Academic CV](CV.md)**
 
-## Research Focus
+## Beyond the Lab
 
-{profile['research']['headline']}.
-
-{focus}
-
-{profile['research']['notes'][0]} {profile['research']['notes'][1]}
-
-Doctoral dissertation: *{dissertation}*.
-
-**Current grant.** {grant['role']}, {grant['agency']} {grant['number']}: *{grant['title']}* ({grant['period']}; {grant['amount']}; {grant['status']}).
-
-### Laboratory practice
-
-{practice}
-
-## Selected Publications & Preprints
-
-{pubs}
-
-## Patents
-
-{patents}
-
-## Education & Appointments
-
-### Appointments
-
-{appointments}
-
-### Education
-
-{education}
-
-### Selected talks
-
-{talks}
-
-### Selected honors
-
-{awards}
-
-A fuller academic record, including teaching and the complete honor list, is in the [standalone CV](CV.md).
-
-## Beyond the Lab / Side Quests
-
-{quests}
-
-Public tooling note: [{person['github']}/cosplay-agent]({profile['links']['cosplay_agent']}).
+- Automated lab hardware and Tanglab instrumentation, plus indie tools such as [{person['github']}/cosplay-agent]({profile['links']['cosplay_agent']}).
+- Pathfinder 2e worldbuilding and Foundry VTT game mastering; notes and side projects live on the [blog]({profile['contact']['blog']}).
+- Strategy games, cycling, and photography, with a lasting interest in visual design and illustration.
 
 > *{motto['text']}*  
 > — {motto['source']}
 
----
-
-This page is generated from [`data/profile.yml`](data/profile.yml) by [`scripts/render.py`](scripts/render.py). See [`UPDATE.md`](UPDATE.md) for the one-command refresh workflow.
+Generated from [`data/profile.yml`](data/profile.yml). Refresh with `python3 scripts/render.py`. See [`UPDATE.md`](UPDATE.md).
 """
 
 
@@ -437,7 +383,9 @@ def render_cv(profile: dict) -> str:
         f"- **{item['title']}.** {item['detail']}" for item in profile["research"]["focus"]
     )
     practice = "\n".join(f"- {item}" for item in profile["research"]["practice"])
-    return f"""# {person['name']}
+    return f"""[← Back to Profile Overview](README.md)
+
+# {person['name']}
 
 {person['title']}  
 {person['degree_official']}  
@@ -445,12 +393,12 @@ Research focus: {person['research_focus']}
 {person['affiliation']}  
 {person['location']}
 
-Email: {contact['email']}  
+Email: [{contact['email']}](mailto:{contact['email']})  
 ORCID: [{contact['orcid']}]({contact['orcid_url']})  
 Blog: [{contact['blog']}]({contact['blog']})  
 X (Twitter): [{contact['x_handle']}]({contact['x_url']})  
-WeChat: {contact['wechat']}  
-QQ: {contact['qq']}  
+WeChat: [{contact['wechat']}]({contact['wechat_qr_url']})  
+QQ: [{contact['qq']}]({contact['qq_qr_url']})  
 GitHub: [{person['github_url']}]({person['github_url']})
 
 Last updated: {profile['last_updated']}
@@ -499,18 +447,23 @@ Last updated: {profile['last_updated']}
 
 ## Beyond the Lab
 
-{chr(10).join(f"- **{item['title']}.** {item['detail']}" for item in profile['side_quests'])}
+- **Laboratory instrumentation and Tanglab operations.** Supports lab instruments and operations, and has built automated photoreaction hardware with microcontroller control, 3D-printed parts, custom light sources, and remote imaging.
+- **AI agentic workflows and indie tooling.** Builds AI, Feishu, and WeChat bots and agentic tools, including [{profile['person']['github']}/cosplay-agent]({profile['links']['cosplay_agent']}).
+- **Pathfinder 2e, TRPG worldbuilding, and Foundry VTT.** Hosts a Foundry VTT server, has been a Foundry VTT game master since 2019, and plays Pathfinder 2e. Notes live on the [blog]({profile['contact']['blog']}).
+- **Strategy games, cycling, and photography.** Enjoys strategy games, cycling, and photography outside the laboratory.
+- **Visual design and illustration.** Keeps a working interest in visual design, illustration, and personal-site craft.
 
 *{profile['motto']['text']}* — {profile['motto']['source']}
+
+[← Back to Profile Overview](README.md)
 """
 
 
 def poster_svg(profile: dict, theme_name: str) -> str:
     theme = THEMES[theme_name]
     person = profile["person"]
-    contact = profile["contact"]
     motto = profile["motto"]
-    width, height = 1200, 680
+    width, height = 1200, 280
 
     def t(x, y, text, size, fill, family, weight="400", anchor="start", italic=False, spacing=None):
         style = [
@@ -531,99 +484,46 @@ def poster_svg(profile: dict, theme_name: str) -> str:
     serif = "Noto Serif, Liberation Serif, Times New Roman, Times, serif"
     sans = "Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif"
 
-    chips = [
-        (56, "Photo-cross-linking MS", 214),
-        (286, "Alkyl diazirine probes", 214),
-        (516, "Phase separation & dynamics", 248),
+    sticks = [
+        (868, 28), (886, 48), (904, 22), (922, 70), (940, 36),
+        (958, 58), (976, 18), (994, 44), (1012, 76), (1030, 26),
+        (1048, 54), (1066, 32), (1084, 66), (1102, 24), (1120, 40),
     ]
-    chip_svg = []
-    for x, label, w in chips:
-        chip_svg.append(
-            f'<rect x="{x}" y="418" width="{w}" height="36" rx="18" fill="{theme["chip_bg"]}"/>'
-        )
-        chip_svg.append(
-            t(x + w / 2, 442, label, 14, theme["chip_ink"], sans, "600", "middle")
+    stick_svg = []
+    baseline = 222
+    for x, h in sticks:
+        stick_svg.append(
+            f'<line x1="{x}" y1="{baseline}" x2="{x}" y2="{baseline - h}" '
+            f'stroke="{theme["motif"]}" stroke-width="3" stroke-linecap="round"/>'
         )
 
-    degree_line = f"{person['degree_short']}  ·  {person['research_focus']}"
-
-    return f'''<?xml version="1.0" encoding="UTF-8"?>
+    svg = f"""<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
-  <title id="title">{xml(person["name"])} academic poster</title>
-  <desc id="desc">{xml(person["title"])} at {xml(person["affiliation"])}. {xml(person["tagline"])}</desc>
+  <title id="title">{xml(person["name"])} academic header</title>
+  <desc id="desc">{xml(person["title"])} at Peking University. Physical Chemistry, biophysical chemistry, photo-cross-linking mass spectrometry.</desc>
   <rect width="{width}" height="{height}" fill="{theme["bg"]}"/>
-  <rect x="18" y="18" width="1164" height="644" rx="18" fill="{theme["panel"]}" stroke="{theme["rule"]}" stroke-width="1.5"/>
-  <rect x="18" y="18" width="10" height="644" rx="4" fill="{theme["rail"]}"/>
+  <rect x="16" y="16" width="1168" height="248" rx="16" fill="{theme["panel"]}" stroke="{theme["rule"]}" stroke-width="1.5"/>
+  <rect x="16" y="16" width="10" height="248" rx="4" fill="{theme["rail"]}"/>
 
-  <g opacity="0.95">
-    <circle cx="980" cy="248" r="118" fill="none" stroke="{theme["motif_fade"]}" stroke-width="1.2"/>
-    <circle cx="980" cy="248" r="78" fill="none" stroke="{theme["motif"]}" stroke-width="1.4" opacity="0.55"/>
-    <polygon points="980,176 1042,212 1042,284 980,320 918,284 918,212" fill="none" stroke="{theme["motif"]}" stroke-width="1.6"/>
-    <polygon points="980,206 1016,227 1016,269 980,290 944,269 944,227" fill="none" stroke="{theme["motif_soft"]}" stroke-width="1.4"/>
-    <line x1="980" y1="176" x2="980" y2="130" stroke="{theme["motif"]}" stroke-width="1.4"/>
-    <line x1="1042" y1="284" x2="1090" y2="312" stroke="{theme["motif"]}" stroke-width="1.4"/>
-    <line x1="918" y1="284" x2="870" y2="312" stroke="{theme["motif"]}" stroke-width="1.4"/>
-    <circle cx="980" cy="130" r="7" fill="{theme["vermilion"]}"/>
-    <circle cx="1090" cy="312" r="6" fill="{theme["motif"]}"/>
-    <circle cx="870" cy="312" r="6" fill="{theme["motif"]}"/>
-    <circle cx="980" cy="248" r="8" fill="{theme["crimson"]}"/>
-    <path d="M944 227 L980 206 L1016 227" fill="none" stroke="{theme["vermilion"]}" stroke-width="2.2"/>
-    <text x="968" y="214" fill="{theme["motif"]}" font-family="{sans}" font-size="11" font-weight="700">N</text>
-    <text x="1004" y="214" fill="{theme["motif"]}" font-family="{sans}" font-size="11" font-weight="700">N</text>
-    <circle cx="812" cy="168" r="3.5" fill="{theme["motif_fade"]}"/>
-    <circle cx="836" cy="148" r="3.5" fill="{theme["motif_fade"]}"/>
-    <circle cx="860" cy="168" r="3.5" fill="{theme["motif_fade"]}"/>
-    <circle cx="836" cy="188" r="3.5" fill="{theme["motif_fade"]}"/>
-    <line x1="812" y1="168" x2="836" y2="148" stroke="{theme["motif_fade"]}" stroke-width="1"/>
-    <line x1="836" y1="148" x2="860" y2="168" stroke="{theme["motif_fade"]}" stroke-width="1"/>
-    <line x1="860" y1="168" x2="836" y2="188" stroke="{theme["motif_fade"]}" stroke-width="1"/>
-    <line x1="836" y1="188" x2="812" y2="168" stroke="{theme["motif_fade"]}" stroke-width="1"/>
-    <circle cx="1108" cy="188" r="3.5" fill="{theme["motif_fade"]}"/>
-    <circle cx="1132" cy="168" r="3.5" fill="{theme["motif_fade"]}"/>
-    <circle cx="1156" cy="188" r="3.5" fill="{theme["motif_fade"]}"/>
-    <circle cx="1132" cy="208" r="3.5" fill="{theme["motif_fade"]}"/>
-    <line x1="1108" y1="188" x2="1132" y2="168" stroke="{theme["motif_fade"]}" stroke-width="1"/>
-    <line x1="1132" y1="168" x2="1156" y2="188" stroke="{theme["motif_fade"]}" stroke-width="1"/>
-    <line x1="1156" y1="188" x2="1132" y2="208" stroke="{theme["motif_fade"]}" stroke-width="1"/>
-    <line x1="1132" y1="208" x2="1108" y2="188" stroke="{theme["motif_fade"]}" stroke-width="1"/>
+  {t(52, 52, "PEKING UNIVERSITY", 12, theme["vermilion"], sans, "700", spacing="1.8")}
+  {t(52, 112, person["name"], 46, theme["crimson"], serif, "700")}
+  {t(52, 148, person["title"] + "  ·  Peking University", 18, theme["ink"], sans, "600")}
+  {t(52, 176, "Physical Chemistry (Biophysical Chemistry)  ·  Photo-Cross-Linking MS", 15, theme["muted"], sans, "500")}
+  {t(52, 226, motto["text"], 15, theme["crimson"], serif, "400", italic=True)}
+  {t(52, 248, motto["source"], 12, theme["muted"], sans, "400")}
+
+  <g>
+    <path d="M848 78 C 878 42, 908 114, 938 78 S 998 42, 1028 78 S 1088 114, 1118 78" fill="none" stroke="{theme["vermilion"]}" stroke-width="2.2"/>
+    <path d="M848 92 C 878 62, 908 122, 938 92 S 998 62, 1028 92 S 1088 122, 1118 92" fill="none" stroke="{theme["motif_fade"]}" stroke-width="1.4"/>
+    <circle cx="848" cy="78" r="5" fill="{theme["vermilion"]}"/>
+    <line x1="848" y1="222" x2="1140" y2="222" stroke="{theme["rule"]}" stroke-width="1.4"/>
+    {''.join(stick_svg)}
+    {t(1140, 244, "m/z", 12, theme["muted"], sans, "600", "end")}
   </g>
-
-  {t(56, 68, "PEKING UNIVERSITY  ·  ACADEMIC CARD", 13, theme["vermilion"], sans, "700", spacing="1.6")}
-  {t(1144, 68, contact["blog"].replace("https://", ""), 13, theme["muted"], sans, "500", "end")}
-
-  {t(56, 148, person["name"], 58, theme["crimson"], serif, "700")}
-  {t(56, 188, person["title"], 22, theme["ink"], sans, "600")}
-  {t(56, 218, degree_line, 18, theme["muted"], sans, "500")}
-  {t(56, 246, person["affiliation"], 16, theme["ink"], sans, "400")}
-  {t(56, 270, person["location"], 16, theme["muted"], sans, "400")}
-
-  <line x1="56" y1="298" x2="760" y2="298" stroke="{theme["rule"]}" stroke-width="1.2"/>
-
-  {t(56, 332, "Research", 13, theme["vermilion"], sans, "700", spacing="1.4")}
-  {t(56, 362, "Photo-cross-linking chemistry for biomolecular structure,", 18, theme["ink"], serif, "400", italic=True)}
-  {t(56, 386, "dynamics, and phase behavior.", 18, theme["ink"], serif, "400", italic=True)}
-
-  {''.join(chip_svg)}
-
-  {t(812, 418, "Selected outputs", 13, theme["vermilion"], sans, "700", spacing="1.2")}
-  {t(812, 444, "Nat. Commun. 2026, 17, 6558", 15, theme["ink"], sans, "500")}
-  {t(812, 466, "Nat. Commun. 2024, 15, 6060", 15, theme["ink"], sans, "500")}
-  {t(812, 488, "CCS Chemistry  ·  under review", 15, theme["ink"], sans, "500")}
-  {t(812, 510, "openRxiv / bioRxiv preprint", 14, theme["muted"], sans, "400")}
-
-  <rect x="18" y="548" width="1164" height="114" fill="{theme["footer"]}"/>
-  <rect x="18" y="548" width="10" height="114" fill="{theme["rail"]}"/>
-  <line x1="28" y1="548" x2="1182" y2="548" stroke="{theme["rule"]}" stroke-width="1.2"/>
-
-  {t(56, 584, contact["email"], 15, theme["ink"], sans, "500")}
-  {t(56, 610, "ORCID  " + contact["orcid"], 14, theme["muted"], sans, "400")}
-  {t(430, 584, "X  " + contact["x_handle"], 15, theme["ink"], sans, "500")}
-  {t(430, 610, "WeChat  " + contact["wechat"] + "   ·   QQ  " + contact["qq"], 14, theme["muted"], sans, "400")}
-  {t(1144, 584, motto["text"], 15, theme["crimson"], serif, "400", "end", italic=True)}
-  {t(1144, 610, motto["source"], 13, theme["muted"], sans, "400", "end")}
-  {t(56, 640, "Updated " + str(profile["last_updated"]), 12, theme["muted"], sans, "400")}
 </svg>
-'''
+"""
+    return svg
+
 
 
 def assert_clean(text: str, label: str) -> None:

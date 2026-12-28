@@ -1,3 +1,5 @@
+[← Back to Profile Overview](README.md)
+
 # Yida Jiang
 
 Boya Postdoctoral Fellow  
@@ -6,12 +8,12 @@ Research focus: Biophysical Chemistry
 College of Chemistry and Molecular Engineering, Peking University  
 Peking University, Beijing, China
 
-Email: jiangyida@pku.edu.cn  
+Email: [jiangyida@pku.edu.cn](mailto:jiangyida@pku.edu.cn)  
 ORCID: [0009-0000-0873-6272](https://orcid.org/0009-0000-0873-6272)  
 Blog: [https://jiangyida.top](https://jiangyida.top)  
 X (Twitter): [@DFMaster16](https://x.com/DFMaster16)  
-WeChat: jiang_yida  
-QQ: 476540183  
+WeChat: [jiang_yida](https://img.imgdb.cn/item/602a8bea3ffa7d37b36ee8a8.png)  
+QQ: [476540183](https://img.imgdb.cn/item/602a8cdc3ffa7d37b36f4256.png)  
 GitHub: [https://github.com/DF-Master](https://github.com/DF-Master)
 
 Last updated: 2026-12-28
@@ -47,31 +49,31 @@ Yida Jiang is a Boya Postdoctoral Fellow at the College of Chemistry and Molecul
 
 ## Publications and Preprints
 
-1. **Yida Jiang**‡\*, Xinyuan Lu‡, Haocheng Lu, Xiaohui Zhang, Runtao Zhao, and Chun Tang\*. Gas-Phase Cascade Rearrangement Enables Self-Reporting Photo-Cross-Linking with Alkyl Diazirines. *CCS Chemistry, manuscript submitted*.
+1. **Yida Jiang**‡\*, Xinyuan Lu‡, Haocheng Lu, Xiaohui Zhang, Runtao Zhao, and Chun Tang\*. [Gas-Phase Cascade Rearrangement Enables Self-Reporting Photo-Cross-Linking with Alkyl Diazirines](https://doi.org/10.64898/2026.12.11.773248). *CCS Chemistry, manuscript submitted*.
    **Submitted / Under Review.** Co-first and co-corresponding author.
    A gas-phase cascade rearrangement of BDG peptide adducts yields a background-free reporter ion for self-reporting alkyl diazirine photo-cross-linking.
    Preprint: openRxiv / bioRxiv, DOI [10.64898/2026.12.11.773248](https://doi.org/10.64898/2026.12.11.773248) (2026-12-18).
    ‡ Co-first author. \* Co-corresponding authors: Yida Jiang and Chun Tang.
 
-2. **Yida Jiang**, Runtao Zhao, Pengzhi Mao, Fuxiang Liang, Xinyuan Lu, Jianxiong Fan, Xinghe Zhang, and Chun Tang. Inherent MS-cleavability of diazirine photo-cross-links enables residue-level structural analysis. *Nature Communications 17, 6558 (2026)*.
+2. **Yida Jiang**, Runtao Zhao, Pengzhi Mao, Fuxiang Liang, Xinyuan Lu, Jianxiong Fan, Xinghe Zhang, and Chun Tang. [Inherent MS-cleavability of diazirine photo-cross-links enables residue-level structural analysis](https://doi.org/10.1038/s41467-026-73272-0). *Nature Communications 17, 6558 (2026)*.
    **Published.** First author.
    Published 2026-05-18.
    Side-chain fragmentation fingerprinting (sFFP) and the dual-end photocrosslinker BDG enable residue-level structural analysis from inherently cleavable diazirine photo-cross-links.
    DOI: [10.1038/s41467-026-73272-0](https://doi.org/10.1038/s41467-026-73272-0)
 
-3. **Yida Jiang**, Xinghe Zhang, Honggang Nie, Jianxiong Fan, Shuangshuang Di, Hui Fu, Xiu Zhang, Lijuan Wang, and Chun Tang. Dissecting diazirine photo-reaction mechanism for protein residue-specific cross-linking and distance mapping. *Nature Communications 15, 6060 (2024)*.
+3. **Yida Jiang**, Xinghe Zhang, Honggang Nie, Jianxiong Fan, Shuangshuang Di, Hui Fu, Xiu Zhang, Lijuan Wang, and Chun Tang. [Dissecting diazirine photo-reaction mechanism for protein residue-specific cross-linking and distance mapping](https://doi.org/10.1038/s41467-024-50315-y). *Nature Communications 15, 6060 (2024)*.
    **Published.** First author.
    Published 2024-07-18.
    Diazo intermediates dominate alkyl diazirine photolysis and show a preference for polar residues.
    DOI: [10.1038/s41467-024-50315-y](https://doi.org/10.1038/s41467-024-50315-y)
 
-4. Mateusz Leśniewski, Maciej Pyrka, Cezary Czaplewski, Nguyen Truong Co, **Yida Jiang**, Zhou Gong, Chun Tang, and Adam Liwo. Assessment of Two Restraint Potentials for Coarse-Grained Chemical-Cross-Link-Assisted Modeling of Protein Structures. *Journal of Chemical Information and Modeling 64, 1377–1393 (2024)*.
+4. Mateusz Leśniewski, Maciej Pyrka, Cezary Czaplewski, Nguyen Truong Co, **Yida Jiang**, Zhou Gong, Chun Tang, and Adam Liwo. [Assessment of Two Restraint Potentials for Coarse-Grained Chemical-Cross-Link-Assisted Modeling of Protein Structures](https://doi.org/10.1021/acs.jcim.3c01890). *Journal of Chemical Information and Modeling 64, 1377–1393 (2024)*.
    **Published.** Co-author.
    Published 2024-02-26.
    Co-author contribution included cross-linker selection, original-draft writing, revision, and discussion of the modeling study.
    DOI: [10.1021/acs.jcim.3c01890](https://doi.org/10.1021/acs.jcim.3c01890)
 
-5. **Yida Jiang**, Zhiwei Jiang, Bowen Qi, Bingchen Zhong, and Jiang Bian. Application of Arrow-Pushing Method in the Redox Mechanism of High-Valence Metallic (Cr, Mn, Fe) Oxysalts. *University Chemistry 33(9), 105–110 (2018)*.
+5. **Yida Jiang**, Zhiwei Jiang, Bowen Qi, Bingchen Zhong, and Jiang Bian. [Application of Arrow-Pushing Method in the Redox Mechanism of High-Valence Metallic (Cr, Mn, Fe) Oxysalts](https://doi.org/10.3866/PKU.DXHX201801029). *University Chemistry 33(9), 105–110 (2018)*.
    **Published.** First author.
    Undergraduate study applying the arrow-pushing method to redox mechanisms of high-valence chromium, manganese, and iron oxysalts.
    DOI: [10.3866/PKU.DXHX201801029](https://doi.org/10.3866/PKU.DXHX201801029)
@@ -137,9 +139,11 @@ Yida Jiang is a Boya Postdoctoral Fellow at the College of Chemistry and Molecul
 ## Beyond the Lab
 
 - **Laboratory instrumentation and Tanglab operations.** Supports lab instruments and operations, and has built automated photoreaction hardware with microcontroller control, 3D-printed parts, custom light sources, and remote imaging.
-- **AI agentic workflows and indie tooling.** Builds AI, Feishu, and WeChat bots and agentic tools, including the public project cosplay-agent and earlier personal utilities.
-- **Pathfinder 2e, TRPG worldbuilding, and Foundry VTT.** Hosts a Foundry VTT server, has been a Foundry VTT game master since 2019, plays Pathfinder 2e and related TRPG systems, and works on PF2e fan-creation converters.
+- **AI agentic workflows and indie tooling.** Builds AI, Feishu, and WeChat bots and agentic tools, including [DF-Master/cosplay-agent](https://github.com/DF-Master/cosplay-agent).
+- **Pathfinder 2e, TRPG worldbuilding, and Foundry VTT.** Hosts a Foundry VTT server, has been a Foundry VTT game master since 2019, and plays Pathfinder 2e. Notes live on the [blog](https://jiangyida.top).
 - **Strategy games, cycling, and photography.** Enjoys strategy games, cycling, and photography outside the laboratory.
-- **Visual design and illustration.** Keeps a working interest in visual design, illustration, and personal-site craft. The blog and this card share a warm-paper and vermilion palette.
+- **Visual design and illustration.** Keeps a working interest in visual design, illustration, and personal-site craft.
 
 *Cherish the one right before your eyes* — After Yan Shu, Huan Xi Sha
+
+[← Back to Profile Overview](README.md)

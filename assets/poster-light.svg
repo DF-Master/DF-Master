@@ -1,76 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
-  <title id="title">Yida Jiang academic poster</title>
-  <desc id="desc">Boya Postdoctoral Fellow at College of Chemistry and Molecular Engineering, Peking University. Photo-cross-linking chemistry for biomolecular structure, dynamics, and phase behavior.</desc>
-  <rect width="1200" height="680" fill="#f6efe4"/>
-  <rect x="18" y="18" width="1164" height="644" rx="18" fill="#fffaf3" stroke="#d8c7b2" stroke-width="1.5"/>
-  <rect x="18" y="18" width="10" height="644" rx="4" fill="#8b1e24"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="280" viewBox="0 0 1200 280" role="img" aria-labelledby="title desc">
+  <title id="title">Yida Jiang academic header</title>
+  <desc id="desc">Boya Postdoctoral Fellow at Peking University. Physical Chemistry, biophysical chemistry, photo-cross-linking mass spectrometry.</desc>
+  <rect width="1200" height="280" fill="#f6efe4"/>
+  <rect x="16" y="16" width="1168" height="248" rx="16" fill="#fffaf3" stroke="#d8c7b2" stroke-width="1.5"/>
+  <rect x="16" y="16" width="10" height="248" rx="4" fill="#8b1e24"/>
 
-  <g opacity="0.95">
-    <circle cx="980" cy="248" r="118" fill="none" stroke="#d9c4ae" stroke-width="1.2"/>
-    <circle cx="980" cy="248" r="78" fill="none" stroke="#8b1e24" stroke-width="1.4" opacity="0.55"/>
-    <polygon points="980,176 1042,212 1042,284 980,320 918,284 918,212" fill="none" stroke="#8b1e24" stroke-width="1.6"/>
-    <polygon points="980,206 1016,227 1016,269 980,290 944,269 944,227" fill="none" stroke="#e5554e" stroke-width="1.4"/>
-    <line x1="980" y1="176" x2="980" y2="130" stroke="#8b1e24" stroke-width="1.4"/>
-    <line x1="1042" y1="284" x2="1090" y2="312" stroke="#8b1e24" stroke-width="1.4"/>
-    <line x1="918" y1="284" x2="870" y2="312" stroke="#8b1e24" stroke-width="1.4"/>
-    <circle cx="980" cy="130" r="7" fill="#e5554e"/>
-    <circle cx="1090" cy="312" r="6" fill="#8b1e24"/>
-    <circle cx="870" cy="312" r="6" fill="#8b1e24"/>
-    <circle cx="980" cy="248" r="8" fill="#8b1e24"/>
-    <path d="M944 227 L980 206 L1016 227" fill="none" stroke="#e5554e" stroke-width="2.2"/>
-    <text x="968" y="214" fill="#8b1e24" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="700">N</text>
-    <text x="1004" y="214" fill="#8b1e24" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-size="11" font-weight="700">N</text>
-    <circle cx="812" cy="168" r="3.5" fill="#d9c4ae"/>
-    <circle cx="836" cy="148" r="3.5" fill="#d9c4ae"/>
-    <circle cx="860" cy="168" r="3.5" fill="#d9c4ae"/>
-    <circle cx="836" cy="188" r="3.5" fill="#d9c4ae"/>
-    <line x1="812" y1="168" x2="836" y2="148" stroke="#d9c4ae" stroke-width="1"/>
-    <line x1="836" y1="148" x2="860" y2="168" stroke="#d9c4ae" stroke-width="1"/>
-    <line x1="860" y1="168" x2="836" y2="188" stroke="#d9c4ae" stroke-width="1"/>
-    <line x1="836" y1="188" x2="812" y2="168" stroke="#d9c4ae" stroke-width="1"/>
-    <circle cx="1108" cy="188" r="3.5" fill="#d9c4ae"/>
-    <circle cx="1132" cy="168" r="3.5" fill="#d9c4ae"/>
-    <circle cx="1156" cy="188" r="3.5" fill="#d9c4ae"/>
-    <circle cx="1132" cy="208" r="3.5" fill="#d9c4ae"/>
-    <line x1="1108" y1="188" x2="1132" y2="168" stroke="#d9c4ae" stroke-width="1"/>
-    <line x1="1132" y1="168" x2="1156" y2="188" stroke="#d9c4ae" stroke-width="1"/>
-    <line x1="1156" y1="188" x2="1132" y2="208" stroke="#d9c4ae" stroke-width="1"/>
-    <line x1="1132" y1="208" x2="1108" y2="188" stroke="#d9c4ae" stroke-width="1"/>
+  <text x="52" y="52" fill="#e5554e" font-size="12" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" letter-spacing="1.8">PEKING UNIVERSITY</text>
+  <text x="52" y="112" fill="#8b1e24" font-size="46" font-family="Noto Serif, Liberation Serif, Times New Roman, Times, serif" font-weight="700" text-anchor="start">Yida Jiang</text>
+  <text x="52" y="148" fill="#2a211c" font-size="18" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="600" text-anchor="start">Boya Postdoctoral Fellow  ·  Peking University</text>
+  <text x="52" y="176" fill="#6d5c52" font-size="15" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="500" text-anchor="start">Physical Chemistry (Biophysical Chemistry)  ·  Photo-Cross-Linking MS</text>
+  <text x="52" y="226" fill="#8b1e24" font-size="15" font-family="Noto Serif, Liberation Serif, Times New Roman, Times, serif" font-weight="400" text-anchor="start" font-style="italic">Cherish the one right before your eyes</text>
+  <text x="52" y="248" fill="#6d5c52" font-size="12" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start">After Yan Shu, Huan Xi Sha</text>
+
+  <g>
+    <path d="M848 78 C 878 42, 908 114, 938 78 S 998 42, 1028 78 S 1088 114, 1118 78" fill="none" stroke="#e5554e" stroke-width="2.2"/>
+    <path d="M848 92 C 878 62, 908 122, 938 92 S 998 62, 1028 92 S 1088 122, 1118 92" fill="none" stroke="#d9c4ae" stroke-width="1.4"/>
+    <circle cx="848" cy="78" r="5" fill="#e5554e"/>
+    <line x1="848" y1="222" x2="1140" y2="222" stroke="#d8c7b2" stroke-width="1.4"/>
+    <line x1="868" y1="222" x2="868" y2="194" stroke="#8b1e24" stroke-width="3" stroke-linecap="round"/><line x1="886" y1="222" x2="886" y2="174" stroke="#8b1e24" stroke-width="3" stroke-linecap="round"/><line x1="904" y1="222" x2="904" y2="200" stroke="#8b1e24" stroke-width="3" stroke-linecap="round"/><line x1="922" y1="222" x2="922" y2="152" stroke="#8b1e24" stroke-width="3" stroke-linecap="round"/><line x1="940" y1="222" x2="940" y2="186" stroke="#8b1e24" stroke-width="3" stroke-linecap="round"/><line x1="958" y1="222" x2="958" y2="164" stroke="#8b1e24" stroke-width="3" stroke-linecap="round"/><line x1="976" y1="222" x2="976" y2="204" stroke="#8b1e24" stroke-width="3" stroke-linecap="round"/><line x1="994" y1="222" x2="994" y2="178" stroke="#8b1e24" stroke-width="3" stroke-linecap="round"/><line x1="1012" y1="222" x2="1012" y2="146" stroke="#8b1e24" stroke-width="3" stroke-linecap="round"/><line x1="1030" y1="222" x2="1030" y2="196" stroke="#8b1e24" stroke-width="3" stroke-linecap="round"/><line x1="1048" y1="222" x2="1048" y2="168" stroke="#8b1e24" stroke-width="3" stroke-linecap="round"/><line x1="1066" y1="222" x2="1066" y2="190" stroke="#8b1e24" stroke-width="3" stroke-linecap="round"/><line x1="1084" y1="222" x2="1084" y2="156" stroke="#8b1e24" stroke-width="3" stroke-linecap="round"/><line x1="1102" y1="222" x2="1102" y2="198" stroke="#8b1e24" stroke-width="3" stroke-linecap="round"/><line x1="1120" y1="222" x2="1120" y2="182" stroke="#8b1e24" stroke-width="3" stroke-linecap="round"/>
+    <text x="1140" y="244" fill="#6d5c52" font-size="12" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="600" text-anchor="end">m/z</text>
   </g>
-
-  <text x="56" y="68" fill="#e5554e" font-size="13" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" letter-spacing="1.6">PEKING UNIVERSITY  ·  ACADEMIC CARD</text>
-  <text x="1144" y="68" fill="#6d5c52" font-size="13" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="500" text-anchor="end">jiangyida.top</text>
-
-  <text x="56" y="148" fill="#8b1e24" font-size="58" font-family="Noto Serif, Liberation Serif, Times New Roman, Times, serif" font-weight="700" text-anchor="start">Yida Jiang</text>
-  <text x="56" y="188" fill="#2a211c" font-size="22" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="600" text-anchor="start">Boya Postdoctoral Fellow</text>
-  <text x="56" y="218" fill="#6d5c52" font-size="18" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="500" text-anchor="start">Ph.D. in Physical Chemistry  ·  Biophysical Chemistry</text>
-  <text x="56" y="246" fill="#2a211c" font-size="16" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start">College of Chemistry and Molecular Engineering, Peking University</text>
-  <text x="56" y="270" fill="#6d5c52" font-size="16" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start">Peking University, Beijing, China</text>
-
-  <line x1="56" y1="298" x2="760" y2="298" stroke="#d8c7b2" stroke-width="1.2"/>
-
-  <text x="56" y="332" fill="#e5554e" font-size="13" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" letter-spacing="1.4">Research</text>
-  <text x="56" y="362" fill="#2a211c" font-size="18" font-family="Noto Serif, Liberation Serif, Times New Roman, Times, serif" font-weight="400" text-anchor="start" font-style="italic">Photo-cross-linking chemistry for biomolecular structure,</text>
-  <text x="56" y="386" fill="#2a211c" font-size="18" font-family="Noto Serif, Liberation Serif, Times New Roman, Times, serif" font-weight="400" text-anchor="start" font-style="italic">dynamics, and phase behavior.</text>
-
-  <rect x="56" y="418" width="214" height="36" rx="18" fill="#f3e2d4"/><text x="163.0" y="442" fill="#8b1e24" font-size="14" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="600" text-anchor="middle">Photo-cross-linking MS</text><rect x="286" y="418" width="214" height="36" rx="18" fill="#f3e2d4"/><text x="393.0" y="442" fill="#8b1e24" font-size="14" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="600" text-anchor="middle">Alkyl diazirine probes</text><rect x="516" y="418" width="248" height="36" rx="18" fill="#f3e2d4"/><text x="640.0" y="442" fill="#8b1e24" font-size="14" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="600" text-anchor="middle">Phase separation &amp; dynamics</text>
-
-  <text x="812" y="418" fill="#e5554e" font-size="13" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="700" text-anchor="start" letter-spacing="1.2">Selected outputs</text>
-  <text x="812" y="444" fill="#2a211c" font-size="15" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="500" text-anchor="start">Nat. Commun. 2026, 17, 6558</text>
-  <text x="812" y="466" fill="#2a211c" font-size="15" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="500" text-anchor="start">Nat. Commun. 2024, 15, 6060</text>
-  <text x="812" y="488" fill="#2a211c" font-size="15" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="500" text-anchor="start">CCS Chemistry  ·  under review</text>
-  <text x="812" y="510" fill="#6d5c52" font-size="14" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start">openRxiv / bioRxiv preprint</text>
-
-  <rect x="18" y="548" width="1164" height="114" fill="#efe4d4"/>
-  <rect x="18" y="548" width="10" height="114" fill="#8b1e24"/>
-  <line x1="28" y1="548" x2="1182" y2="548" stroke="#d8c7b2" stroke-width="1.2"/>
-
-  <text x="56" y="584" fill="#2a211c" font-size="15" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="500" text-anchor="start">jiangyida@pku.edu.cn</text>
-  <text x="56" y="610" fill="#6d5c52" font-size="14" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start">ORCID  0009-0000-0873-6272</text>
-  <text x="430" y="584" fill="#2a211c" font-size="15" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="500" text-anchor="start">X  @DFMaster16</text>
-  <text x="430" y="610" fill="#6d5c52" font-size="14" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start">WeChat  jiang_yida   ·   QQ  476540183</text>
-  <text x="1144" y="584" fill="#8b1e24" font-size="15" font-family="Noto Serif, Liberation Serif, Times New Roman, Times, serif" font-weight="400" text-anchor="end" font-style="italic">Cherish the one right before your eyes</text>
-  <text x="1144" y="610" fill="#6d5c52" font-size="13" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="400" text-anchor="end">After Yan Shu, Huan Xi Sha</text>
-  <text x="56" y="640" fill="#6d5c52" font-size="12" font-family="Inter, Noto Sans, Liberation Sans, Arial, Helvetica, sans-serif" font-weight="400" text-anchor="start">Updated 2026-12-28</text>
 </svg>
